@@ -139,10 +139,17 @@ def thresholds(w0: pd.Series, w1: pd.Series, a: Assumptions, focus: str) -> dict
     # net is linear in the focus return with slope = its weight change
     if abs(d_focus) > 1e-6:
         shift = -net / d_focus
+        # Break-even is net = 0, but the outcome label only says "helps" once
+        # net clears the neutral band. Give the UI both so the slider can show
+        # the neutral zone in between instead of looking broken.
+        band = a.neutral_band / 100
+        shift_help = (band - net) / d_focus
         out["return_breakeven"] = {
             "required_focus_return": r["focus_expected_return"] + shift,
+            "required_focus_return_to_help": r["focus_expected_return"] + shift_help,
             "assumed_focus_return": r["focus_expected_return"],
             "shift_to_breakeven": shift,
+            "shift_to_help": shift_help,
             # adding to the focus asset: it has to beat the bar. Cutting it: stay under it.
             "direction": "above" if d_focus > 0 else "below",
         }

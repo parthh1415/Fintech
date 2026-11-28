@@ -4,13 +4,18 @@
 
 The core question: *"Does this proposed change still make sense if the assumptions behind it are slightly wrong?"*
 
-This repo holds the plan only so far. Nobody has written code yet. Start here:
+**Status (28 Nov):** the backend runs end to end (see [backend/README.md](backend/README.md)). The frontend isn't started yet. The 3-day plan for each person is in [docs/implementation/](docs/implementation/README.md).
+
+Start here:
 
 | File | What it's for |
 |---|---|
 | [docs/CONCEPT.md](docs/CONCEPT.md) | The product: what it does, what makes it different, what it won't claim |
 | [docs/PLAN.md](docs/PLAN.md) | Architecture, the math we agreed on, who owns what, the 2-week timeline, the demo, risks |
-| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | The shared contract between backend and frontend. Agree on it before building |
+| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | The shared contract between backend and frontend |
+| [docs/ENGINE_INTERFACE.md](docs/ENGINE_INTERFACE.md) | What the engine must export so Aha's and Sunny's modules can replace the stand-in |
+| [docs/implementation/](docs/implementation/README.md) | **Per-person implementation plans for the 3-day crunch** |
+| [docs/api-samples/](docs/api-samples/) | Real API responses for the demo case. JP builds against these |
 | [CLAUDE.md](CLAUDE.md) | Rules for every coding agent (and human) working in this repo, including the context protocol |
 | [context/](context/) | **What each branch last worked on.** One file per person, kept up to date on `main` |
 

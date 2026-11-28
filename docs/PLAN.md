@@ -92,7 +92,9 @@ Test fractions α = 0, 5%, 10% … 100% of the proposed change. For each α repo
 - turnover
 - largest weight
 
-**Recommended step** = the α with the best 25th-percentile net benefit, with ties going to the smaller move. Doing nothing scores exactly 0, so a change has to win in at least three quarters of the tested scenarios to be recommended.
+**Recommended step** = the α with the best 25th-percentile net benefit, with ties going to the smaller move. It only counts if that 25th percentile **clears the neutral band**, meaning the move genuinely helps (net > band) in at least three quarters of the tested scenarios. Otherwise doing nothing wins. (Tightened on 28 Nov after review: "barely positive" used to count.)
+
+Walk-forward validation uses **historical** expected returns for the audited step rule. The long-run assumptions were written in 2026, so using them for past decisions would be look-ahead. Past-date window sets drop duplicate spans.
 
 ### Verdict rules
 | Code | Rule |

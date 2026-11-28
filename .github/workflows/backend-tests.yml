@@ -1,0 +1,23 @@
+name: backend tests
+
+# Every branch, every push. Four people merging in three days - this is how
+# we find out a change broke the maths before it lands on main.
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - run: pip install -r requirements.lock
+      - run: python -m pytest -q

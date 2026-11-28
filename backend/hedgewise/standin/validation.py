@@ -27,6 +27,12 @@ from .objective import Assumptions, compare
 
 VALIDATION_ALPHAS = [round(x, 1) for x in np.linspace(0, 1, 11)]
 SHIFTS = [-2, 0, 2]
+# The live audit always tests six distinct slices of history. Early on, most
+# of them collapse onto the same few years the recommender just optimised on,
+# so an "audit" would only be re-checking the optimiser against its own data
+# (in 2010 that waved through a 60% gold move). Until the full set exists the
+# audited strategy holds still. Found in review on 28 Nov; disclosed in notes.
+MIN_AUDIT_WINDOWS = 6
 
 
 def optimize(mu: pd.Series, sigma: pd.DataFrame, gamma: float, max_weight: float) -> pd.Series:
@@ -42,11 +48,14 @@ def optimize(mu: pd.Series, sigma: pd.DataFrame, gamma: float, max_weight: float
     return pd.Series(w / w.sum(), index=mu.index)
 
 
-def audited_alpha(w0: pd.Series, w1: pd.Series, a: Assumptions, as_of: pd.Timestamp) -> float:
+def audited_alpha(w0: pd.Series, w1: pd.Series, a: Assumptions, as_of: pd.Timestamp,
+                  min_windows: int = MIN_AUDIT_WINDOWS) -> float:
     """Same rule as audit.smaller_steps (best 25th percentile, ties to the
     smaller move) on a coarser grid, using only data up to as_of."""
     delta = w1 - w0
     if delta.abs().max() < 1e-6:
+        return 0.0
+    if len(windows(as_of)) < min_windows:
         return 0.0
     focus = str(delta.idxmax())
     # History only: the long-run assumptions in universe.json were written
@@ -88,7 +97,8 @@ def _metrics(values: pd.Series, turnovers: list[float], costs: list[float], targ
 
 
 def walk_forward(start_weights: pd.Series, a: Assumptions, lookback_years: int = 3,
-                 rebalance_months: int = 12, max_weight: float = 0.6) -> dict:
+                 rebalance_months: int = 12, max_weight: float = 0.6,
+                 min_audit_windows: int = MIN_AUDIT_WINDOWS) -> dict:
     rets = daily_returns()
     start_weights = start_weights.reindex(rets.columns).fillna(0.0)
     first = rets.index[0] + pd.DateOffset(years=lookback_years)
@@ -119,7 +129,8 @@ def walk_forward(start_weights: pd.Series, a: Assumptions, lookback_years: int =
             hist = rets.loc[day - pd.DateOffset(years=lookback_years):day].iloc[:-1]
             rec = optimize(hist.mean() * TRADING_DAYS, hist.cov() * TRADING_DAYS, a.risk_aversion, max_weight)
             as_of = hist.index[-1]
-            alpha = audited_alpha(w["audited"], rec, a, as_of)
+            n_windows = len(windows(as_of))
+            alpha = audited_alpha(w["audited"], rec, a, as_of, min_audit_windows)
             new = {"do_nothing": w["do_nothing"], "follow": rec, "audited": w["audited"] + alpha * (rec - w["audited"])}
             for k in names:
                 to = float((new[k] - w[k]).abs().sum())
@@ -132,7 +143,8 @@ def walk_forward(start_weights: pd.Series, a: Assumptions, lookback_years: int =
                 w[k] = new[k].copy()
             decisions.append({"date": str(day.date()), "data_through": str(as_of.date()),
                               "recommended": {t: float(v) for t, v in rec.items() if v > 1e-4},
-                              "audited_alpha": alpha})
+                              "audited_alpha": alpha, "audit_windows": n_windows,
+                              "audit_active": n_windows >= min_audit_windows})
         for k in names:
             pr = float(w[k] @ r)
             value[k] *= 1 + pr
@@ -144,11 +156,17 @@ def walk_forward(start_weights: pd.Series, a: Assumptions, lookback_years: int =
     for k in names:
         series = pd.Series([1.0] + curve[k], index=[start_stamp] + list(sim.index))
         out[k] = _metrics(series, turns[k], costs[k], targets[k])
-        out[k]["curve"] = [{"date": str(i.date()), "value": float(v)} for i, v in series.resample("ME").last().items()]
+        # month-end points for the chart, but pinned to real dates: start at 1.0 on
+        # the first day and label the last point with the last trading day, not 30 Nov
+        monthly = series.iloc[1:].resample("ME").last()
+        pts = [{"date": str(sim.index[0].date()), "value": 1.0}]
+        pts += [{"date": str(min(i, sim.index[-1]).date()), "value": float(v)} for i, v in monthly.items()]
+        out[k]["curve"] = pts
 
     return {
         "period": {"start": str(sim.index[0].date()), "end": str(sim.index[-1].date())},
         "rebalances": len(reb_dates),
+        "audit_active_from": next((d["date"] for d in decisions if d["audit_active"]), None),
         "strategies": out,
         "decisions": decisions,
         "recommender": (f"Long-only mean-variance optimiser on trailing {lookback_years}-year historical returns, "
@@ -159,6 +177,9 @@ def walk_forward(start_weights: pd.Series, a: Assumptions, lookback_years: int =
             "Each decision only uses price data from before its rebalance date.",
             ("The audited step rule uses historical returns only in this test: the long-run assumptions were "
              "written in 2026, so using them for past decisions would leak the future."),
+            (f"The audited strategy only trades once all {min_audit_windows} distinct history windows exist "
+             "(before that, most windows are the same years the recommender optimised on, so the check would be "
+             "circular). Until then it holds its starting portfolio."),
             "A stable strategy can still perform badly; read return, risk and drawdown together.",
         ],
     }

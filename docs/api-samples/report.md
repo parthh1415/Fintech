@@ -1,8 +1,8 @@
 # HEDGEWISE decision report
 
-Report `e262319a54db8180` · engine 0.1.0 (standin) · generated 2026-11-28T21:51:00+00:00
+Report `6b25ed5792f37688` · engine 0.1.0 (standin) · generated 2026-11-28T22:21:37+00:00
 
-**Verdict: Hurts.** Not supported: under your own assumptions the change is worse than doing nothing. Its break-even: XLK needs to return at least 14.2% a year (the model currently assumes 12.3%). Keeping your current allocation avoids trading costs and is the more defensible choice under these tests. (Base window: last 5 years; expected returns: a 50% / 50% blend of historical returns and long-run assumptions.)
+**Verdict: Hurts.** Not supported: under your own assumptions the change is worse than doing nothing. Its break-even: XLK needs an average return of at least 14.2% a year (the model currently assumes 12.3%). Keeping your current allocation avoids trading costs and is the more defensible choice under these tests. (Base window: last 5 years; expected returns: a 50% / 50% blend of historical returns and long-run assumptions.)
 
 ## Findings
 
@@ -12,7 +12,7 @@ Moving XLK (US Technology Sector) from 20% to 40% changes expected return by +1.
 
 ### What needs to be true for the change to help
 
-For the change to come out ahead of doing nothing at all, XLK needs to return at least 14.2% a year (the model currently assumes 12.3%); your risk aversion needs to be below 2.2 (you set 3). Even with zero trading costs it doesn't come out ahead, so costs aren't what's holding it back. Each condition holds the other assumptions at your base case.
+For the change to come out ahead of doing nothing at all, XLK needs an average return of at least 14.2% a year (the model currently assumes 12.3%); your risk aversion needs to be below 2.2 (you set 3). Even with zero trading costs it doesn't come out ahead, so costs aren't what's holding it back. Each condition holds the other assumptions at your base case.
 
 ### Does it depend on the historical period?
 
@@ -28,7 +28,7 @@ No version of the change, full or partial, comes out clearly ahead of doing noth
 
 ### What this audit can't tell you
 
-These results come from one model (mean-variance, risk aversion 3), a 50% / 50% blend of historical returns and long-run assumptions, and covariances from past daily returns. Real future returns can fall outside every range tested here, and taxes aren't included. This audits the proposal with our own disclosed model; it can't reconstruct how another tool reached its recommendation, and it isn't personal financial advice.
+These results come from one model (mean-variance, risk aversion 3), a 50% / 50% blend of historical returns and long-run assumptions, and covariances from past daily returns. Returns here are arithmetic averages (what this model needs); a compound growth rate runs lower, by roughly half the variance. Volatility is measured from daily returns; weekly or monthly data gives somewhat lower estimates, which would make risk-adding changes look a little better. Real future returns can fall outside every range tested here, and taxes aren't included. This audits the proposal with our own disclosed model; it can't reconstruct how another tool reached its recommendation, and it isn't personal financial advice.
 
 ## Portfolios
 
@@ -114,7 +114,7 @@ These results come from one model (mean-variance, risk aversion 3), a 50% / 50% 
 - Yahoo Finance daily adjusted closes via yfinance (backend/scripts/fetch_prices.py)
 - 2007-07-27 to 2026-11-27 (4866 trading days)
 - prices.csv sha256 `21995c74e425f31bc73a064ce652230c802862d3b1a11a9ea9c56e0f3525215a`
-- universe.json sha256 `c46f716ebbbf9a935a9d76799b4a3578f40bb4bcbafef3c8a3a23eddd139a300`
+- universe.json sha256 `7460f1ac2afa3f3966e3ef616bdd95204a7b3c0700caf1ac6b1478c3205c52f5`
 - expected-return assumptions: PLACEHOLDER v0: team-chosen, not yet sourced
 
 _Analytical estimates under the stated model and assumptions. Not a forecast and not personal financial advice._

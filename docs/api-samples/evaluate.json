@@ -39,8 +39,10 @@
   "focus_weight_change": 0.2,
   "return_breakeven": {
    "required_focus_return": 0.14218666466995195,
+   "required_focus_return_to_help": 0.14718666466995195,
    "assumed_focus_return": 0.12307885184130576,
    "shift_to_breakeven": 0.019107812828646178,
+   "shift_to_help": 0.02410781282864618,
    "direction": "above"
   },
   "cost_breakeven_bps": null,

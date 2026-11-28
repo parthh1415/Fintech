@@ -67,7 +67,7 @@
    "expected_return": 3.8
   }
  ],
- "assumption_note": "Expected returns below are PLACEHOLDERS chosen by the team, not forecasts and not yet sourced. Annual nominal %. Sunny replaces them with a cited published capital-market-assumptions source (PLAN.md section 5) and updates assumption_source.",
+ "assumption_note": "Expected returns below are PLACEHOLDERS chosen by the team, not forecasts and not yet sourced. Annual nominal %. Sunny replaces them with a cited published capital-market-assumptions source (PLAN.md section 5) and updates assumption_source. Set return_type to 'geometric' if the source quotes compound (geometric) returns; the engine then converts with mu_arith = mu_geo + variance/2 per window.",
  "windows": [
   {
    "id": "recent_3y",
@@ -205,7 +205,7 @@
  },
  "data": {
   "prices_sha256": "21995c74e425f31bc73a064ce652230c802862d3b1a11a9ea9c56e0f3525215a",
-  "universe_sha256": "c46f716ebbbf9a935a9d76799b4a3578f40bb4bcbafef3c8a3a23eddd139a300",
+  "universe_sha256": "7460f1ac2afa3f3966e3ef616bdd95204a7b3c0700caf1ac6b1478c3205c52f5",
   "first_date": "2007-07-27",
   "last_date": "2026-11-27",
   "trading_days": 4866,

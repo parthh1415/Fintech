@@ -6,10 +6,12 @@ FastAPI service plus the audit engine. Python 3.11+.
 
 From `backend/`:
 1. Create a virtualenv: `python3 -m venv .venv`
-2. Install dependencies: `.venv/bin/pip install -r requirements.txt`
+2. Install dependencies: `.venv/bin/pip install -r requirements.lock`. These are exact versions, so everyone gets the same numbers. `requirements.txt` holds the loose ranges; regenerate the lock with `pip freeze` only when you deliberately upgrade.
 3. Start the API: `.venv/bin/uvicorn hedgewise.api:app --reload --port 8000`
 4. Interactive docs: http://localhost:8000/docs
 5. Run the tests: `.venv/bin/python -m pytest -q`
+
+CI runs the same tests on every push and PR (`.github/workflows/backend-tests.yml`). Don't merge a red branch.
 
 CORS allows `http://localhost:3000` by default. Set `HEDGEWISE_CORS` (comma-separated) for other origins.
 
@@ -34,10 +36,10 @@ CORS allows `http://localhost:3000` by default. Set `HEDGEWISE_CORS` (comma-sepa
 ## Swapping in the team's engine
 
 1. Aha and Sunny build their modules (for example `hedgewise/audit.py`, `hedgewise/estimation.py`, `hedgewise/validation.py`) to the interface in [docs/ENGINE_INTERFACE.md](../docs/ENGINE_INTERFACE.md).
-2. Change the imports in `hedgewise/engine.py` and set `ENGINE_SOURCE = "team"`.
+2. Each of them repoints **their own** import lines in `hedgewise/engine.py` on their branch. Parth sets `ENGINE_SOURCE = "team"` once all are swapped.
 3. Run `pytest`. `test_engine_contract.py` must pass unchanged.
 4. Re-run `scripts/make_samples.py` and commit the regenerated samples.
-5. Delete the replaced files in `standin/`.
+5. Delete the replaced files in `standin/`, but keep `standin/objective.py` until `standin/validation.py` (which imports it) is gone too.
 
 ## Refreshing data
 

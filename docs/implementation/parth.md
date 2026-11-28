@@ -3,7 +3,7 @@
 **Slice:** data, API, report, explanations, integration lead. **Branch:** `parth`.
 
 ## Done (28 Nov)
-- [x] `backend/scripts/fetch_prices.py` + committed `backend/data/prices.csv` (26 Jul 2007 to 27 Nov 2026, 11 funds)
+- [x] `backend/scripts/fetch_prices.py` + committed `backend/data/prices.csv` (CSV from Jan 2007; usable data 26 Jul 2007, first return 27 Jul, to 27 Nov 2026; 11 funds)
 - [x] Data fingerprint: SHA-256 of prices and universe, date range, source
 - [x] `backend/data/universe.json` format and loader validation (Sunny replaces the placeholder numbers)
 - [x] FastAPI: health, universe, audit, evaluate, map, validate, report.md. Readable 422s; CORS
@@ -17,13 +17,13 @@
 ## Remaining
 
 ### Sat 28 Nov
-1. Merge `parth` → `main`. Tell the group to pull main into their branches.
+1. ~~Merge `parth` → `main`~~ (done 28 Nov). Tell the group to pull main into their branches.
 2. Make sure everyone has the backend running locally. Help with installs.
 
 ### Sun 29 Nov
 3. **Code-review Aha's and Sunny's engine changes** as they land. The rule for any engine change: `pytest` stays green, and `test_engine_contract.py` is only edited with a written reason.
 4. When their modules land:
-   - switch the imports in `hedgewise/engine.py` and set `ENGINE_SOURCE = "team"`
+   - review their import-line changes in `hedgewise/engine.py`; once everything is swapped, set `ENGINE_SOURCE = "team"`
    - run the tests
    - re-run `scripts/make_samples.py`
    - delete the replaced files in `standin/`

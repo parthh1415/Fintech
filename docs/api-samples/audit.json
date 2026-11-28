@@ -107,8 +107,10 @@
   "focus_weight_change": 0.2,
   "return_breakeven": {
    "required_focus_return": 0.14218666466995195,
+   "required_focus_return_to_help": 0.14718666466995195,
    "assumed_focus_return": 0.12307885184130576,
    "shift_to_breakeven": 0.019107812828646178,
+   "shift_to_help": 0.02410781282864618,
    "direction": "above"
   },
   "cost_breakeven_bps": null,
@@ -942,7 +944,7 @@
   }
  },
  "explanation": {
-  "summary": "Not supported: under your own assumptions the change is worse than doing nothing. Its break-even: XLK needs to return at least 14.2% a year (the model currently assumes 12.3%). Keeping your current allocation avoids trading costs and is the more defensible choice under these tests. (Base window: last 5 years; expected returns: a 50% / 50% blend of historical returns and long-run assumptions.)",
+  "summary": "Not supported: under your own assumptions the change is worse than doing nothing. Its break-even: XLK needs an average return of at least 14.2% a year (the model currently assumes 12.3%). Keeping your current allocation avoids trading costs and is the more defensible choice under these tests. (Base window: last 5 years; expected returns: a 50% / 50% blend of historical returns and long-run assumptions.)",
   "findings": [
    {
     "id": "base_case",
@@ -960,14 +962,16 @@
    {
     "id": "what_needs_to_be_true",
     "title": "What needs to be true for the change to help",
-    "text": "For the change to come out ahead of doing nothing at all, XLK needs to return at least 14.2% a year (the model currently assumes 12.3%); your risk aversion needs to be below 2.2 (you set 3). Even with zero trading costs it doesn't come out ahead, so costs aren't what's holding it back. Each condition holds the other assumptions at your base case.",
+    "text": "For the change to come out ahead of doing nothing at all, XLK needs an average return of at least 14.2% a year (the model currently assumes 12.3%); your risk aversion needs to be below 2.2 (you set 3). Even with zero trading costs it doesn't come out ahead, so costs aren't what's holding it back. Each condition holds the other assumptions at your base case.",
     "evidence": {
      "focus": "XLK",
      "focus_weight_change": 0.2,
      "return_breakeven": {
       "required_focus_return": 0.14218666466995195,
+      "required_focus_return_to_help": 0.14718666466995195,
       "assumed_focus_return": 0.12307885184130576,
       "shift_to_breakeven": 0.019107812828646178,
+      "shift_to_help": 0.02410781282864618,
       "direction": "above"
      },
      "cost_breakeven_bps": null,
@@ -1046,7 +1050,7 @@
    {
     "id": "limits",
     "title": "What this audit can't tell you",
-    "text": "These results come from one model (mean-variance, risk aversion 3), a 50% / 50% blend of historical returns and long-run assumptions, and covariances from past daily returns. Real future returns can fall outside every range tested here, and taxes aren't included. This audits the proposal with our own disclosed model; it can't reconstruct how another tool reached its recommendation, and it isn't personal financial advice.",
+    "text": "These results come from one model (mean-variance, risk aversion 3), a 50% / 50% blend of historical returns and long-run assumptions, and covariances from past daily returns. Returns here are arithmetic averages (what this model needs); a compound growth rate runs lower, by roughly half the variance. Volatility is measured from daily returns; weekly or monthly data gives somewhat lower estimates, which would make risk-adding changes look a little better. Real future returns can fall outside every range tested here, and taxes aren't included. This audits the proposal with our own disclosed model; it can't reconstruct how another tool reached its recommendation, and it isn't personal financial advice.",
     "evidence": {
      "mu_mode": "blend",
      "blend_weight": 0.5,
@@ -1056,10 +1060,10 @@
   ]
  },
  "reproducibility": {
-  "report_id": "e262319a54db8180",
+  "report_id": "6b25ed5792f37688",
   "engine_version": "0.1.0",
   "engine_source": "standin",
-  "generated_at": "2026-11-28T21:50:59+00:00",
+  "generated_at": "2026-11-28T22:21:37+00:00",
   "inputs": {
    "current_weights": {
     "SPY": 0.4,
@@ -1089,7 +1093,7 @@
   },
   "data": {
    "prices_sha256": "21995c74e425f31bc73a064ce652230c802862d3b1a11a9ea9c56e0f3525215a",
-   "universe_sha256": "c46f716ebbbf9a935a9d76799b4a3578f40bb4bcbafef3c8a3a23eddd139a300",
+   "universe_sha256": "7460f1ac2afa3f3966e3ef616bdd95204a7b3c0700caf1ac6b1478c3205c52f5",
    "first_date": "2007-07-27",
    "last_date": "2026-11-27",
    "trading_days": 4866,

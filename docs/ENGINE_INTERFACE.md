@@ -17,7 +17,7 @@ Conventions:
 |---|---|
 | `AuditInputError` | Exception (a `ValueError` subclass) for any user-input problem. The message is shown to the user |
 | `normalize(holdings, label)` | Dict of dollars or weights → weights Series. Rejects unknown tickers, negatives, non-finite values and zero totals |
-| `apply_change(current, ticker, target_pct)` | Sets one fund to `target_pct`% and scales every other fund by the same factor |
+| `apply_change(current, ticker, target_weight_pct)` | Sets one fund to `target_pct`% and scales every other fund by the same factor |
 | `pick_focus(current, proposed, focus)` | Returns the focus ticker: the user's choice, or the biggest weight increase. Raises if current equals proposed |
 
 ## Assumptions (Aha)
@@ -49,7 +49,7 @@ Methods: `.with_(**changes)` returns a modified copy; `.as_dict()` returns a pla
 
 **`thresholds(current, proposed, assumptions, focus)`** returns:
 - `focus`, `focus_weight_change`, `gross_benefit`
-- `return_breakeven`: `{required_focus_return, assumed_focus_return, shift_to_breakeven, direction}`, or None
+- `return_breakeven`: `{required_focus_return, required_focus_return_to_help, assumed_focus_return, shift_to_breakeven, shift_to_help, direction}`, or None. The `_to_help` pair is where net reaches +band, i.e. where the label turns "helps"
 - `cost_breakeven_bps`: number or None
 - `risk_aversion_breakeven`: `{value, helps_when, status}`, or None. `status` is one of:
   - "threshold": a real γ\* exists
@@ -57,7 +57,7 @@ Methods: `.with_(**changes)` returns a modified copy; `.as_dict()` returns a pla
   - "always": it helps at any positive γ
 - `min_horizon_years`: number or None
 
-Every non-None value, plugged back in, gives a net benefit of 0.
+Every non-None value, plugged back in, gives a net benefit of 0 (for γ\*, only when `status` is "threshold"; the `_to_help` values give +band).
 
 **`audit(current, proposed, assumptions, focus=None)`** returns a dict with:
 - `focus`, `assumptions`, `base`, `portfolios`, `thresholds`
@@ -76,10 +76,10 @@ Field lists are in [API_CONTRACT.md](API_CONTRACT.md). The audit endpoint return
 
 | Name | Does |
 |---|---|
-| `windows(as_of=None)` | List of window objects (`id`, `label`, `start`, `end`, `.describe()`). With `as_of`, every window ends on or before that date. Windows shorter than 120 trading days are dropped, and so are inverted ones |
+| `windows(as_of=None)` | List of window objects (`id`, `label`, `start`, `end`, `.describe()`). With `as_of`, every window ends on or before that date. Windows shorter than 120 trading days are dropped, and so are inverted ones and **duplicate spans** (common for early `as_of` dates) |
 | `window_by_id(id, as_of=None)` | Returns one window. Raises `KeyError` with a readable message for unknown ids |
 
-Internally the engine also needs an `estimate(window, mu_mode, blend_weight)` that returns μ, Σ, historical μ, assumed μ and the day count. The API doesn't call it directly.
+Internally the engine also needs an `estimate(window, mu_mode, blend_weight)` that returns an `Estimate` object with attributes `mu`, `sigma`, `mu_hist`, `mu_assumed`, `window` and `n_days` (audit and validation read them as attributes). The API doesn't call it directly.
 
 ## Validation (Sunny)
 

@@ -37,7 +37,7 @@
    - a current / proposed / recommended weight comparison (grouped bars or a table) from `portfolios`
 3. **`BreakingPoint`** (the hero, so spend the most care here)
    - Sliders:
-     - focus expected return: the label shows the *absolute* return, `thresholds.return_breakeven.assumed_focus_return + shift`; the request sends `return_shift` in pp; range −5 to +5 pp
+     - focus expected return: the label shows the *absolute* return, **`result.focus_expected_return` from the evaluate response** (it already includes the shift; don't add it again). The request sends `return_shift` in pp; range −5 to +5 pp
      - cost: 0–200 bps
      - risk aversion: 0.5–10
      - horizon: 0.5–10 years
@@ -45,7 +45,7 @@
    - On change, call `/api/evaluate`: debounce about 150 ms and abort the previous request with an AbortController
    - Show `result.net_benefit` as a big signed % per year, coloured by `result.outcome`
    - Show the live sentence: for direction "above", *"Below {required_focus_return}%/yr for {focus}, the change no longer improves the objective."* For "below", flip it to "Above …"
-   - Draw a tick on the return slider at the break-even
+   - Draw **two** marks on the return slider: break-even (`required_focus_return`, net = 0) and "helps" (`required_focus_return_to_help`, net = +band). Shade between them as the neutral zone. On the demo that's 14.2% and 14.7%. Both are decimals, so format them with `pct()`. Use the base audit's values (shift 0) for the marks so they don't move while the slider does
    - Add a "Re-run full audit with these settings" button
 
 ### P1: done by feature freeze (Mon 2 pm)

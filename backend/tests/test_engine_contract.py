@@ -88,6 +88,21 @@ def test_return_breakeven_plugs_back_to_zero(change):
     assert past["net_benefit"] > 0
 
 
+@pytest.mark.parametrize("change", [("XLK", 40), ("XLK", 5)])
+def test_help_threshold_is_where_the_label_flips(change):
+    """The slider shows two marks: break-even (net 0) and where the label
+    turns 'helps' (net = band). Check the second one lands exactly."""
+    cur = normalize({"SPY": 8000, "XLK": 4000, "VEA": 2000, "AGG": 5000, "GLD": 1000}, "c")
+    prop = apply_change(cur, *change)
+    a = Assumptions()
+    rb = thresholds(cur, prop, a, "XLK")["return_breakeven"]
+    at = run(cur, prop, a.with_(return_shift=rb["shift_to_help"] * 100), "XLK")
+    assert at["net_benefit"] == pytest.approx(a.neutral_band / 100, abs=1e-10)
+    step = 0.05 if rb["direction"] == "above" else -0.05
+    assert run(cur, prop, a.with_(return_shift=rb["shift_to_help"] * 100 + step), "XLK")["outcome"] == "helps"
+    assert run(cur, prop, a.with_(return_shift=rb["shift_to_help"] * 100 - step), "XLK")["outcome"] == "neutral"
+
+
 def test_return_breakeven_when_focus_is_cut():
     cur = normalize({"SPY": 8000, "XLK": 4000, "VEA": 2000, "AGG": 5000, "GLD": 1000}, "c")
     prop = apply_change(cur, "XLK", 5)
@@ -220,6 +235,30 @@ def test_map_rejects_bad_axes(pair):
 
 # ---------------------------------------------------------------- validation
 
+def test_geometric_assumptions_get_converted(monkeypatch):
+    from hedgewise.standin import estimation as est_mod
+    w = windows()[1]
+    arith = est_mod.estimate(w, "assumptions")
+    monkeypatch.setattr(est_mod, "assumption_return_type", lambda: "geometric")
+    geo = est_mod.estimate(w, "assumptions")
+    expect = arith.mu + np.diag(arith.sigma.values) / 2
+    assert np.allclose(geo.mu.values, expect.values, atol=1e-7)
+    assert (geo.mu > arith.mu).all()
+
+
+def test_walk_forward_audit_waits_for_full_window_set(pair):
+    """Regression: in 2010 the only window was the recommender's own lookback,
+    so the 'audit' approved a 60% gold move by checking the optimiser against itself."""
+    cur, _ = pair
+    v = walk_forward(cur, Assumptions())
+    assert v["audit_active_from"] is not None
+    for d in v["decisions"]:
+        if not d["audit_active"]:
+            assert d["audited_alpha"] == 0
+            assert d["audit_windows"] < 6
+    assert any("distinct history windows" in n for n in v["notes"])
+
+
 def test_walk_forward_shape_and_no_lookahead(pair):
     cur, _ = pair
     v = walk_forward(cur, Assumptions())
@@ -232,3 +271,12 @@ def test_walk_forward_shape_and_no_lookahead(pair):
         assert 0 <= d["audited_alpha"] <= 1
     # follow trades at least as much as audited, by construction of the step rule
     assert v["strategies"]["follow"]["total_turnover"] >= v["strategies"]["audited"]["total_turnover"] - 1e-9
+
+
+def test_walk_forward_curve_starts_at_one_and_ends_on_last_trading_day(pair):
+    cur, _ = pair
+    v = walk_forward(cur, Assumptions())
+    for s in v["strategies"].values():
+        assert s["curve"][0] == {"date": v["period"]["start"], "value": 1.0}
+        assert s["curve"][-1]["date"] == v["period"]["end"]
+        assert s["curve"][-1]["value"] == pytest.approx(s["final_value"])

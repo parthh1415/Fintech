@@ -1,0 +1,55 @@
+{
+ "focus": "XLK",
+ "assumptions": {
+  "mu_mode": "blend",
+  "blend_weight": 0.5,
+  "window": "recent_5y",
+  "risk_aversion": 3.0,
+  "cost_bps": 10.0,
+  "horizon_years": 3.0,
+  "return_shift": 0.0,
+  "neutral_band": 0.1
+ },
+ "result": {
+  "current": {
+   "expected_return": 0.08116767105608472,
+   "volatility": 0.14251844019572465,
+   "variance": 0.020311505795822346
+  },
+  "proposed": {
+   "expected_return": 0.09164546625238998,
+   "volatility": 0.17249789007875754,
+   "variance": 0.029755522081623124
+  },
+  "utility_current": 0.0507004123623512,
+  "utility_proposed": 0.047012183129955296,
+  "delta_expected_return": 0.010477795196305262,
+  "delta_volatility": 0.029979449883032888,
+  "delta_risk_penalty": -0.014166024428701168,
+  "gross_benefit": -0.0036882292323959023,
+  "turnover": 0.4000000000000001,
+  "one_off_cost": 0.0004000000000000001,
+  "cost_drag": 0.00013333333333333337,
+  "net_benefit": -0.0038215625657292357,
+  "outcome": "hurts",
+  "focus_expected_return": 0.12307885184130576
+ },
+ "thresholds": {
+  "focus": "XLK",
+  "focus_weight_change": 0.2,
+  "return_breakeven": {
+   "required_focus_return": 0.14218666466995195,
+   "assumed_focus_return": 0.12307885184130576,
+   "shift_to_breakeven": 0.019107812828646178,
+   "direction": "above"
+  },
+  "cost_breakeven_bps": null,
+  "risk_aversion_breakeven": {
+   "value": 2.19069123769407,
+   "helps_when": "below",
+   "status": "threshold"
+  },
+  "min_horizon_years": null,
+  "gross_benefit": -0.0036882292323959023
+ }
+}

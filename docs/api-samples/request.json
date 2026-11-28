@@ -1,0 +1,13 @@
+{
+ "current": {
+  "SPY": 8000,
+  "XLK": 4000,
+  "VEA": 2000,
+  "AGG": 5000,
+  "GLD": 1000
+ },
+ "change": {
+  "ticker": "XLK",
+  "target_weight": 40
+ }
+}

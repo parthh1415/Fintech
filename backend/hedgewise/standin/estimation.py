@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from ..data import TRADING_DAYS, assumption_returns, daily_returns
+from ..data import TRADING_DAYS, assumption_return_type, assumption_returns, daily_returns
 
 MIN_DAYS = 120  # below this an 11x11 covariance is mostly noise
 
@@ -81,8 +81,13 @@ def estimate(window: Window, mu_mode: str = "blend", blend_weight: float = 0.5) 
     blend       - blend_weight * historical + (1 - blend_weight) * assumptions
     """
     rets = daily_returns().loc[window.start:window.end]
-    mu_hist = rets.mean() * TRADING_DAYS
+    mu_hist = rets.mean() * TRADING_DAYS  # arithmetic, which is what mean-variance wants
+    sigma = rets.cov() * TRADING_DAYS
     mu_assumed = assumption_returns().reindex(rets.columns)
+    if assumption_return_type() == "geometric":
+        # published CMAs usually quote compound returns; mixing those with an
+        # arithmetic history mean would understate every fund by ~variance/2
+        mu_assumed = mu_assumed + np.diag(sigma.values) / 2
 
     if mu_mode == "historical":
         mu = mu_hist
@@ -94,7 +99,6 @@ def estimate(window: Window, mu_mode: str = "blend", blend_weight: float = 0.5) 
     else:
         raise ValueError(f"unknown mu_mode '{mu_mode}'")
 
-    sigma = rets.cov() * TRADING_DAYS
     # tiny ridge so a short window can never hand us a singular matrix
     sigma = sigma + np.eye(len(sigma)) * 1e-8
     return Estimate(mu=mu.copy(), sigma=sigma, mu_hist=mu_hist, mu_assumed=mu_assumed, window=window, n_days=len(rets))

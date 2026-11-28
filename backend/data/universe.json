@@ -1,6 +1,7 @@
 {
-  "_note": "Expected returns below are PLACEHOLDERS chosen by the team, not forecasts and not yet sourced. Annual nominal %. Sunny replaces them with a cited published capital-market-assumptions source (PLAN.md section 5) and updates assumption_source.",
+  "_note": "Expected returns below are PLACEHOLDERS chosen by the team, not forecasts and not yet sourced. Annual nominal %. Sunny replaces them with a cited published capital-market-assumptions source (PLAN.md section 5) and updates assumption_source. Set return_type to 'geometric' if the source quotes compound (geometric) returns; the engine then converts with mu_arith = mu_geo + variance/2 per window.",
   "assumption_source": "PLACEHOLDER v0: team-chosen, not yet sourced",
+  "return_type": "arithmetic",
   "assets": [
     {"ticker": "SPY", "name": "US Large Cap (S&P 500)", "group": "US Equity", "expected_return": 6.5},
     {"ticker": "XLK", "name": "US Technology Sector", "group": "Technology", "expected_return": 7.0},

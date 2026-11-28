@@ -64,13 +64,13 @@ def return_condition(focus: str, rb: dict) -> str:
     tail = f"(the model currently assumes {pct(assumed, 1)})"
     if rb["direction"] == "above":
         if req < 0:
-            return (f"{focus} only needs to return more than {pct(req, 1)} a year, so it could lose up to "
-                    f"{pct(-req, 1)} a year and the change would still come out ahead {tail}")
-        return f"{focus} needs to return at least {pct(req, 1)} a year {tail}"
+            return (f"{focus} only needs to average more than {pct(req, 1)} a year, so it could lose up to "
+                    f"{pct(-req, 1)} a year on average and the change would still come out ahead {tail}")
+        return f"{focus} needs an average return of at least {pct(req, 1)} a year {tail}"
     if req < 0:
-        return (f"{focus} would have to return less than {pct(req, 1)} a year, i.e. lose more than "
+        return (f"{focus} would have to average less than {pct(req, 1)} a year, i.e. lose more than "
                 f"{pct(-req, 1)} a year, for cutting it to come out ahead {tail}")
-    return f"{focus} needs to return at most {pct(req, 1)} a year {tail}"
+    return f"{focus} needs an average return of at most {pct(req, 1)} a year {tail}"
 
 
 # ------------------------------------------------------------ findings
@@ -211,7 +211,11 @@ def _limits(r: dict) -> dict:
         "id": "limits",
         "title": "What this audit can't tell you",
         "text": (f"These results come from one model (mean-variance, risk aversion {a['risk_aversion']:g}), "
-                 f"{mu_text(a)}, and covariances from past daily returns. Real future returns can fall outside "
+                 f"{mu_text(a)}, and covariances from past daily returns. Returns here are arithmetic averages "
+                 "(what this model needs); a compound growth rate runs lower, by roughly half the variance. "
+                 "Volatility is measured from daily returns; weekly or monthly data gives somewhat lower "
+                 "estimates, which would make risk-adding changes look a little better. "
+                 "Real future returns can fall outside "
                  "every range tested here, and taxes aren't included. This audits the proposal with our own "
                  "disclosed model; it can't reconstruct how another tool reached its recommendation, and it "
                  "isn't personal financial advice."),

@@ -31,6 +31,8 @@ def load_universe() -> dict:
         if a["ticker"] in seen:
             raise ValueError(f"universe.json: duplicate ticker {a['ticker']}")
         seen.add(a["ticker"])
+    if u.get("return_type", "arithmetic") not in ("arithmetic", "geometric"):
+        raise ValueError("universe.json: return_type must be 'arithmetic' or 'geometric'")
     return u
 
 
@@ -43,6 +45,10 @@ def asset_name(ticker: str) -> str:
         if a["ticker"] == ticker:
             return a["name"]
     return ticker
+
+
+def assumption_return_type() -> str:
+    return load_universe().get("return_type", "arithmetic")
 
 
 def assumption_returns() -> pd.Series:

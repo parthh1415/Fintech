@@ -1,4 +1,4 @@
-# API contract v1.1
+# API contract v1.2
 
 Owner: **Parth** (implements it) · Consumer: **JP** · Engine behind it: **Aha** + **Sunny**
 
@@ -11,6 +11,8 @@ Change this file only by agreement in the group chat. Bump the version at the to
 - Focus defaults to the `change` fund.
 - Unknown fields and NaN/Infinity are rejected.
 - Extra reproducibility fields documented.
+
+**v1.2 (28 Nov):** additive only. `return_breakeven` gains `required_focus_return_to_help` and `shift_to_help`, so the slider can show the neutral zone between break-even and "helps".
 
 The source of truth for shapes is now the real responses in [api-samples/](api-samples/).
 
@@ -71,7 +73,7 @@ The source of truth for shapes is now the real responses in [api-samples/](api-s
 | assumptions | echo of the assumptions actually used |
 | base | delta_expected_return, delta_volatility, delta_risk_penalty, gross_benefit, turnover, one_off_cost, cost_drag, net_benefit, outcome, focus_expected_return, utility_current, utility_proposed, current {expected_return, volatility, variance}, proposed {same} |
 | portfolios | current / proposed / recommended, each: weights, expected_return, volatility, risk_adjusted_return, largest_holding, largest_weight, effective_holdings, group_weights |
-| thresholds | `focus`, `focus_weight_change`, `gross_benefit`, plus:<br>• `return_breakeven` {required_focus_return, assumed_focus_return, shift_to_breakeven, direction: above/below} or **null** (when the focus weight doesn't change)<br>• `cost_breakeven_bps` or **null** (when gross benefit ≤ 0)<br>• `risk_aversion_breakeven` {value, helps_when: below/above, status: threshold/never/always} or **null**. **`value` only means something when `status` is "threshold"**; "never" means no positive γ helps, "always" means it helps at any γ<br>• `min_horizon_years` or **null** |
+| thresholds | `focus`, `focus_weight_change`, `gross_benefit`, plus:<br>• `return_breakeven` {required_focus_return (net = 0), required_focus_return_to_help (net = +band, where the label turns "helps"), assumed_focus_return (already includes the request's return_shift), shift_to_breakeven, shift_to_help, direction: above/below} or **null** (when the focus weight doesn't change)<br>• `cost_breakeven_bps` or **null** (when gross benefit ≤ 0)<br>• `risk_aversion_breakeven` {value, helps_when: below/above, status: threshold/never/always} or **null**. **`value` only means something when `status` is "threshold"**; "never" means no positive γ helps, "always" means it helps at any γ<br>• `min_horizon_years` or **null** |
 | windows | list: id, label, start, end, is_base, net_benefit, delta_expected_return, delta_volatility, outcome, focus_historical_return, focus_expected_return |
 | return_curve | list: shift, focus_expected_return, net_benefit, outcome. Offsets run −5 to +5 pp in 0.25 steps **around the request's return_shift**; `shift` echoes the absolute value (base + offset) |
 | costs | list: cost_bps, is_base, one_off_cost, net_benefit, outcome. Covers 0, 5, 10, 25, 50, 100, 200 plus the base cost, sorted ascending; `cost_bps` may be an int or a float |

@@ -15,7 +15,7 @@ We started with a broad "portfolio defense dashboard" idea. We narrowed it on pu
 1. They enter their **current portfolio** (manual entry, from a small universe of diversified funds).
 2. They enter a **proposed change**, e.g. *"An investing tool suggested increasing my technology allocation from 20% to 40%."*
 3. HEDGEWISE tests the change against **doing nothing** and tells them:
-   - **What needs to be true** for the change to help (e.g. "tech must return at least 13.8% a year").
+   - **What needs to be true** for the change to help (e.g. "tech must return at least 14.2% a year").
    - **Which assumptions reverse it** (estimation window, expected return, trading cost, risk tolerance, horizon).
    - **Whether the benefit survives trading costs.**
    - **Whether a smaller adjustment gets most of the benefit** with less concentration and turnover.
@@ -25,7 +25,7 @@ We started with a broad "portfolio defense dashboard" idea. We narrowed it on pu
 ## The feature we build around: find where the recommendation flips
 
 - Sliders for the focus asset's expected return, trading costs, risk aversion, horizon and the historical period.
-- A live sentence: *"Below 13.8%/yr for XLK, increasing your allocation no longer improves the objective."*
+- A live sentence: *"Below 14.2%/yr for XLK, increasing your allocation no longer improves the objective."*
 - A 2-D **assumption map** that shows where the change helps, hurts, or makes little difference, labelled with the exact model and assumptions behind it.
 
 This is the live demo: a judge challenges the recommendation and watches the verdict and the explanation update.

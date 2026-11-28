@@ -1,6 +1,6 @@
 # Working in the HEDGEWISE repo (humans and coding agents)
 
-Read [README.md](README.md), [docs/CONCEPT.md](docs/CONCEPT.md), [docs/PLAN.md](docs/PLAN.md) and [docs/API_CONTRACT.md](docs/API_CONTRACT.md) before doing anything.
+Read [README.md](README.md), [docs/CONCEPT.md](docs/CONCEPT.md), [docs/PLAN.md](docs/PLAN.md), [docs/API_CONTRACT.md](docs/API_CONTRACT.md), [docs/ENGINE_INTERFACE.md](docs/ENGINE_INTERFACE.md) and **your person's plan in [docs/implementation/](docs/implementation/README.md)** before doing anything. The implementation plans replace the timeline in PLAN §6.
 
 ## Branches
 - Four working branches, one per person: `parth`, `aha`, `sunny`, `jp`. Work **only** on the branch for the person you're working for, and only in the areas PLAN.md §5 gives them.
@@ -23,7 +23,7 @@ Read [README.md](README.md), [docs/CONCEPT.md](docs/CONCEPT.md), [docs/PLAN.md](
    - **Status of my slice:** keep the task checklist current.
    - **Next up**, **Blocked on**, **Needs from others** (tag the person).
    - Add one dated line to the **Log** at the bottom. Never delete old log lines.
-3. Commit on main with the message `context(<branch>): <one-line summary>`. Push main **only** if your person has said pushing is OK. Then switch back to your branch.
+3. Commit on main with the message `context(<branch>): <one-line summary>`. Push main **only** if your person has said pushing is OK. Then switch back to your branch. **An unpushed context update is invisible to everyone else**: if you can't push, say so and ask your person to push it (or post the update in the group chat).
 
 If you're a coding agent: never end a session without doing step 2. If you can't (merge trouble, no permission to push), say so clearly in your final message.
 

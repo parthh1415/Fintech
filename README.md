@@ -11,7 +11,7 @@ Start here:
 | File | What it's for |
 |---|---|
 | [docs/CONCEPT.md](docs/CONCEPT.md) | The product: what it does, what makes it different, what it won't claim |
-| [docs/PLAN.md](docs/PLAN.md) | Architecture, the math we agreed on, who owns what, the 2-week timeline, the demo, risks |
+| [docs/PLAN.md](docs/PLAN.md) | Architecture, the math we agreed on, who owns what, the demo, risks (its timeline is superseded by docs/implementation/) |
 | [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | The shared contract between backend and frontend |
 | [docs/ENGINE_INTERFACE.md](docs/ENGINE_INTERFACE.md) | What the engine must export so Aha's and Sunny's modules can replace the stand-in |
 | [docs/implementation/](docs/implementation/README.md) | **Per-person implementation plans for the 3-day crunch** |

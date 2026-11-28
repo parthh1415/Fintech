@@ -1,0 +1,23 @@
+{
+ "detail": [
+  {
+   "type": "value_error",
+   "loc": [
+    "body"
+   ],
+   "msg": "Value error, send exactly one of `proposed` or `change`",
+   "input": {
+    "current": {
+     "SPY": 8000,
+     "XLK": 4000,
+     "VEA": 2000,
+     "AGG": 5000,
+     "GLD": 1000
+    }
+   },
+   "ctx": {
+    "error": {}
+   }
+  }
+ ]
+}

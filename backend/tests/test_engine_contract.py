@@ -1,17 +1,14 @@
-"""Contract tests for the engine behind hedgewise/engine.py.
+"""Check the engine contract by plugging in thresholds and testing against brute force."""
+from itertools import combinations
 
-These run against the stand-in today. When Aha's and Sunny's modules are
-wired in, they must pass unchanged; that's how we know the swap didn't
-change the maths. Most checks plug a closed form back in, or compare a fast
-path against brute force.
-"""
 import numpy as np
 import pandas as pd
 import pytest
 
-from hedgewise.engine import (AuditInputError, Assumptions, apply_change, assumption_map, audit, normalize,
-                              pick_focus, run, thresholds, walk_forward, windows)
 from hedgewise.data import daily_returns
+from hedgewise.engine import (SCENARIO_SHIFTS, AuditInputError, Assumptions, apply_change, assumption_map,
+                              audit, normalize, pick_focus, run, thresholds, walk_forward, windows)
+from hedgewise.explain import explain
 
 FOCUS = "XLK"
 
@@ -45,6 +42,44 @@ def test_focus_defaults_to_biggest_increase(pair):
     cur, prop = pair
     assert pick_focus(cur, prop, None) == "XLK"
     assert pick_focus(cur, prop, "AGG") == "AGG"
+
+
+def test_focus_defaults_to_larger_of_two_increases():
+    cur = normalize({"SPY": 70, "XLK": 15, "AGG": 15}, "current")
+    prop = normalize({"SPY": 40, "XLK": 35, "AGG": 25}, "proposed")
+    result = audit(cur, prop, Assumptions())
+    other_focus = audit(cur, prop, Assumptions(), "AGG")
+    assert result["focus"] == "XLK"
+    assert result["thresholds"]["focus_weight_change"] == pytest.approx(0.20)
+    assert other_focus["thresholds"]["focus_weight_change"] == pytest.approx(0.10)
+    assert result["base"]["net_benefit"] == other_focus["base"]["net_benefit"]
+    assert "Its break-even: XLK needs" in explain(result)["summary"]
+    assert "Its break-even: AGG needs" in explain(other_focus)["summary"]
+
+
+def test_change_from_single_holding():
+    cur = normalize({"SPY": 1}, "current")
+    prop = apply_change(cur, "AGG", 30)
+    assert prop.sum() == pytest.approx(1)
+    assert prop["SPY"] == pytest.approx(0.70)
+    assert prop["AGG"] == pytest.approx(0.30)
+    assert apply_change(cur, "AGG", 100)["AGG"] == 1
+    with pytest.raises(AuditInputError, match="nothing to move the rest into"):
+        apply_change(cur, "SPY", 70)
+
+
+def test_change_preserves_a_small_existing_holding():
+    cur = normalize({"SPY": 1, "AGG": 1e-10}, "current")
+    prop = apply_change(cur, "SPY", 70)
+    assert prop["SPY"] == pytest.approx(0.70)
+    assert prop["AGG"] == pytest.approx(0.30)
+
+
+def test_unchanged_focus_has_no_return_threshold(pair):
+    cur, prop = pair
+    with pytest.raises(AuditInputError, match="doesn't change"):
+        pick_focus(cur, prop, "TLT")
+    assert thresholds(cur, prop, Assumptions(), "TLT")["return_breakeven"] is None
 
 
 # ---------------------------------------------------------------- objective
@@ -109,8 +144,12 @@ def test_return_breakeven_when_focus_is_cut():
     a = Assumptions()
     rb = thresholds(cur, prop, a, "XLK")["return_breakeven"]
     assert rb["direction"] == "below"
+    at = run(cur, prop, a.with_(return_shift=rb["shift_to_breakeven"] * 100), "XLK")
+    assert at["net_benefit"] == pytest.approx(0, abs=1e-12)
     past = run(cur, prop, a.with_(return_shift=rb["shift_to_breakeven"] * 100 - 0.5), "XLK")
     assert past["net_benefit"] > 0
+    above = run(cur, prop, a.with_(return_shift=rb["shift_to_breakeven"] * 100 + 0.5), "XLK")
+    assert above["net_benefit"] < 0
 
 
 def test_risk_aversion_breakeven(pair):
@@ -121,6 +160,21 @@ def test_risk_aversion_breakeven(pair):
     assert run(cur, prop, a.with_(risk_aversion=ra["value"]), FOCUS)["net_benefit"] == pytest.approx(0, abs=1e-10)
     side = ra["value"] * (0.8 if ra["helps_when"] == "below" else 1.2)
     assert run(cur, prop, a.with_(risk_aversion=side), FOCUS)["net_benefit"] > 0
+
+
+def test_risk_aversion_threshold_when_variance_falls():
+    cur = normalize({"SPY": 1}, "current")
+    prop = apply_change(cur, "AGG", 100)
+    a = Assumptions()
+    r = run(cur, prop, a, "AGG")
+    ra = thresholds(cur, prop, a, "AGG")["risk_aversion_breakeven"]
+    assert r["proposed"]["variance"] < r["current"]["variance"]
+    assert ra["status"] == "threshold"
+    assert ra["helps_when"] == "above"
+    gamma = ra["value"]
+    assert run(cur, prop, a.with_(risk_aversion=gamma - 1), "AGG")["net_benefit"] < 0
+    assert run(cur, prop, a.with_(risk_aversion=gamma), "AGG")["net_benefit"] == pytest.approx(0, abs=1e-12)
+    assert run(cur, prop, a.with_(risk_aversion=gamma + 1), "AGG")["net_benefit"] > 0
 
 
 def test_cost_and_horizon_breakevens(pair):
@@ -164,6 +218,53 @@ def test_audit_rules_hold(pair):
         assert code == "NO_MEANINGFUL_BENEFIT"
     else:
         assert code in {"ROBUST", "FRAGILE", "TOO_UNCERTAIN"}
+
+
+@pytest.mark.parametrize("risk_aversion", [0.1, 50])
+@pytest.mark.parametrize("cost_bps", [0, 1000])
+def test_steps_match_brute_force_at_assumption_extremes(pair, risk_aversion, cost_bps):
+    cur, prop = pair
+    a = Assumptions(risk_aversion=risk_aversion, cost_bps=cost_bps)
+    result = audit(cur, prop, a)
+    base = result["base"]
+    assert base["utility_proposed"] == pytest.approx(
+        base["proposed"]["expected_return"] - risk_aversion * base["proposed"]["variance"] / 2
+    )
+    assert base["cost_drag"] == pytest.approx((cost_bps / 1e4) * 0.4 / a.horizon_years)
+    stress_cost = max(cost_bps * 2, cost_bps + 10)
+    grid = [a.with_(window=w.id, return_shift=s, cost_bps=c)
+            for w in windows() for s in SCENARIO_SHIFTS for c in (cost_bps, stress_cost)]
+    assert result["smaller_steps"]["scenario_count"] == len(grid) == 60
+    p25_by_alpha = {}
+    for row in result["smaller_steps"]["rows"]:
+        alpha = row["alpha"]
+        weights = cur + alpha * (prop - cur)
+        points = [run(cur, weights, g, FOCUS) for g in grid]
+        nets = [p["net_benefit"] for p in points]
+        p25_by_alpha[alpha] = float(np.percentile(nets, 25))
+        assert row["turnover"] == pytest.approx(0.4 * alpha)
+        assert row["base_net_benefit"] == pytest.approx(run(cur, weights, a, FOCUS)["net_benefit"], abs=1e-12)
+        assert row["p25_net_benefit"] == pytest.approx(p25_by_alpha[alpha], abs=1e-12)
+        assert row["median_net_benefit"] == pytest.approx(np.median(nets), abs=1e-12)
+        assert row["worst_net_benefit"] == pytest.approx(min(nets), abs=1e-12)
+        assert row["hit_rate"] == sum(p["outcome"] == "helps" for p in points) / len(grid)
+        assert row["hurt_rate"] == sum(p["outcome"] == "hurts" for p in points) / len(grid)
+    best = max(p25_by_alpha, key=lambda alpha: (round(p25_by_alpha[alpha], 9), -alpha))
+    assert result["action"]["alpha"] == (best if p25_by_alpha[best] > a.neutral_band / 100 else 0)
+
+
+def test_hurtful_full_change_can_overshoot_a_helpful_smaller_step():
+    cur = normalize({"SHY": 1}, "current")
+    prop = apply_change(cur, FOCUS, 100)
+    a = Assumptions()
+    result = audit(cur, prop, a)
+    assert result["verdict"]["code"] == "HURTS"
+    assert result["action"]["kind"] == "smaller_change"
+    assert result["action"]["row"]["p25_net_benefit"] > a.neutral_band / 100
+    assert result["action"]["row"]["hit_rate"] >= 0.75
+    summary = explain(result)["summary"]
+    assert "The full change overshoots" in summary
+    assert f"{result['action']['alpha']:.0%} of the proposed change" in summary
 
 
 def test_recommended_move_must_clear_the_band():
@@ -221,6 +322,48 @@ def test_map_matches_point_evaluations(pair):
             expect = run(cur, prop, a.with_(return_shift=x, cost_bps=y), FOCUS)["net_benefit"]
             assert m["net_benefit"][j][i] == pytest.approx(expect)
     assert sum(m["counts"].values()) == 6
+
+
+AXIS_SAMPLES = {
+    "return_shift": [-20, 0.13, 20],
+    "cost_bps": [0, 1000],
+    "risk_aversion": [0.1, 50],
+    "horizon_years": [0.25, 30],
+    "blend_weight": [0, 0.123456789, 1],
+    "window": ["recent_5y", "full"],
+}
+
+
+@pytest.mark.parametrize("x_axis,y_axis", combinations(AXIS_SAMPLES, 2))
+def test_all_map_axis_pairs_match_point_evaluations(pair, x_axis, y_axis):
+    cur, _ = pair
+    prop = apply_change(cur, FOCUS, 5)  # negative focus exposure
+    a = Assumptions(mu_mode="historical")
+    xs, ys = AXIS_SAMPLES[x_axis], AXIS_SAMPLES[y_axis]
+    m = assumption_map(cur, prop, a, FOCUS, x_axis, y_axis, xs, ys)
+    if "blend_weight" in (x_axis, y_axis):
+        a = a.with_(mu_mode="blend", blend_weight=1)
+    assert m["base_point"] == {"x": getattr(a, x_axis), "y": getattr(a, y_axis)}
+    for j, y in enumerate(ys):
+        for i, x in enumerate(xs):
+            expect = run(cur, prop, a.with_(**{x_axis: x, y_axis: y}), FOCUS)
+            assert m["net_benefit"][j][i] == pytest.approx(expect["net_benefit"], abs=1e-12)
+            assert m["outcome"][j][i] == expect["outcome"]
+
+
+def test_map_preserves_point_labels_at_neutral_boundaries(pair):
+    cur, prop = pair
+    a = Assumptions(mu_mode="assumptions")
+    th = thresholds(cur, prop, a, FOCUS)
+    rb = th["return_breakeven"]
+    break_even = rb["shift_to_breakeven"] * 100
+    upper_edge = rb["shift_to_help"] * 100
+    lower_edge = 2 * break_even - upper_edge
+    xs = [lower_edge, upper_edge, lower_edge]
+    m = assumption_map(cur, prop, a, FOCUS, "return_shift", "cost_bps", xs, [a.cost_bps])
+    expected = [run(cur, prop, a.with_(return_shift=x), FOCUS) for x in xs]
+    assert m["net_benefit"][0] == [p["net_benefit"] for p in expected]
+    assert m["outcome"][0] == [p["outcome"] for p in expected]
 
 
 def test_map_rejects_bad_axes(pair):

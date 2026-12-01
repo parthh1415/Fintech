@@ -1,5 +1,4 @@
-"""The audit: take a current portfolio and a proposed one and try to break
-the proposal (stand-in for Aha's slice).
+"""Stress-test a proposed portfolio change against keeping the current allocation.
 
 Tests, in the order the report shows them:
   1. base case            does the change beat doing nothing?
@@ -16,15 +15,16 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from ..data import load_universe, tickers
-from .estimation import Estimate, estimate, window_by_id, windows
-from .objective import HELPS, HURTS, NEUTRAL, Assumptions, compare, turnover
+from .data import load_universe, tickers
+from .objective import HELPS, HURTS, NEUTRAL, Assumptions, classify, compare, turnover
+from .standin.estimation import Estimate, estimate, window_by_id, windows
 
 ALPHAS = [round(x, 2) for x in np.linspace(0, 1, 21)]
 RETURN_SHIFT_CURVE = [round(x, 2) for x in np.arange(-5, 5.01, 0.25)]
 COST_CURVE = [0, 5, 10, 25, 50, 100, 200]
 SCENARIO_SHIFTS = [-2, -1, 0, 1, 2]
 EPS = 1e-9
+MIN_FOCUS_CHANGE = 1e-6
 
 
 class AuditInputError(ValueError):
@@ -60,21 +60,22 @@ def apply_change(current: pd.Series, ticker: str, target_weight_pct: float) -> p
     if not 0 <= t <= 1:
         raise AuditInputError("target weight must be between 0 and 100%")
     others = current.drop(ticker)
-    if others.sum() <= EPS and t < 1:
+    other_weight = others.sum()
+    if other_weight == 0 and t < 1:
         raise AuditInputError(f"current portfolio is 100% {ticker}; there's nothing to move the rest into")
-    proposed = others / others.sum() * (1 - t) if others.sum() > EPS else others * 0
+    proposed = others / other_weight * (1 - t) if other_weight > 0 else others
     proposed[ticker] = t
     return proposed.reindex(current.index)
 
 
 def pick_focus(current: pd.Series, proposed: pd.Series, focus: str | None) -> str:
     delta = proposed - current
-    if delta.abs().max() < 1e-6:
+    if delta.abs().max() < MIN_FOCUS_CHANGE:
         raise AuditInputError("the proposed portfolio is the same as the current one")
     if focus:
         if focus not in current.index:
             raise AuditInputError(f"focus {focus} not in the fund universe")
-        if abs(delta[focus]) < 1e-6:
+        if abs(delta[focus]) < MIN_FOCUS_CHANGE:
             # stress-testing a fund the change doesn't touch would make every return test a no-op
             raise AuditInputError(f"focus {focus}'s weight doesn't change in this proposal; pick a fund that moves")
         return focus
@@ -95,6 +96,54 @@ def est_for(a: Assumptions) -> Estimate:
 def run(w0: pd.Series, w1: pd.Series, a: Assumptions, focus: str) -> dict:
     e = est_for(a)
     return compare(w0, w1, e.mu, e.sigma, a, focus)
+
+
+def _stress_net_benefits(
+    w0: pd.Series, w1: pd.Series, a: Assumptions, focus: str,
+    points: list[Assumptions], alphas: np.ndarray,
+) -> np.ndarray:
+    """Evaluate the same trade at each step (row) and assumption point (column)."""
+    delta = w1 - w0
+    focus_change = float(delta[focus])
+    full_turnover = turnover(w0, w1)
+    projections = {}
+    for window in dict.fromkeys(point.window for point in points):
+        e = est_for(a.with_(window=window))
+        covariance = e.sigma @ delta
+        projections[window] = (
+            float(delta @ e.mu_hist), float(delta @ e.mu_assumed),
+            float(w0 @ covariance), float(delta @ covariance),
+        )
+    historical, assumed, cross_variance, trade_variance = np.array(
+        [projections[point.window] for point in points]
+    ).T
+
+    if a.mu_mode == "historical":
+        expected_gain = historical
+    elif a.mu_mode == "assumptions":
+        expected_gain = assumed
+    else:  # round as est_for does for a point evaluation
+        blend = np.clip([round(float(point.blend_weight), 6) for point in points], 0, 1)
+        expected_gain = blend * historical + (1 - blend) * assumed
+
+    expected_gain = expected_gain + focus_change * np.array([point.return_shift / 100 for point in points])
+    risk_aversion = np.array([point.risk_aversion for point in points])
+    cost_drag = full_turnover * np.array([point.cost_bps / 1e4 / point.horizon_years for point in points])
+
+    # At w0 + alpha*delta, variance changes by 2*alpha*w0'Σdelta + alpha²*delta'Σdelta.
+    # Expected return and costs scale linearly, so each scenario is one quadratic.
+    linear = expected_gain - risk_aversion * cross_variance - cost_drag
+    quadratic = 0.5 * risk_aversion * trade_variance
+    nets = alphas[:, None] * (linear - alphas[:, None] * quadratic)
+
+    # The labelled boundaries are strict. Use the point scorer when rounding
+    # in the two equivalent formulae could put a value on different sides.
+    band = a.neutral_band / 100
+    near_band = (alphas[:, None] != 0) & (np.abs(np.abs(nets) - band) <= 1e-12)
+    for row, col in np.argwhere(near_band):
+        weight = w1 if alphas[row] == 1 else w0 + alphas[row] * delta
+        nets[row, col] = run(w0, weight, points[col], focus)["net_benefit"]
+    return nets
 
 
 def _concentration(w: pd.Series) -> dict:
@@ -137,7 +186,7 @@ def thresholds(w0: pd.Series, w1: pd.Series, a: Assumptions, focus: str) -> dict
     out: dict = {"focus": focus, "focus_weight_change": d_focus}
 
     # net is linear in the focus return with slope = its weight change
-    if abs(d_focus) > 1e-6:
+    if abs(d_focus) >= MIN_FOCUS_CHANGE:
         shift = -net / d_focus
         # Break-even is net = 0, but the outcome label only says "helps" once
         # net clears the neutral band. Give the UI both so the slider can show
@@ -231,14 +280,12 @@ def smaller_steps(w0, w1, a: Assumptions, focus: str) -> dict:
     grid = scenario_grid(a)
     band = a.neutral_band / 100
     full_base = run(w0, w1, a, focus)["net_benefit"]
+    scenario_nets = _stress_net_benefits(w0, w1, a, focus, grid, np.array(ALPHAS))
     rows = []
-    for alpha in ALPHAS:
-        wa = w0 + alpha * (w1 - w0)
-        if alpha == 0:
-            base, nets = 0.0, np.zeros(len(grid))
-        else:
-            base = run(w0, wa, a, focus)["net_benefit"]
-            nets = np.array([run(w0, wa, g, focus)["net_benefit"] for g in grid])
+    delta = w1 - w0
+    for alpha, nets in zip(ALPHAS, scenario_nets):
+        wa = w1 if alpha == 1 else w0 + alpha * delta
+        base = full_base if alpha == 1 else run(w0, wa, a, focus)["net_benefit"]
         rows.append({
             "alpha": alpha,
             "weights": {k: float(v) for k, v in wa.items() if v > EPS},
@@ -383,15 +430,13 @@ def assumption_map(current, proposed, a: Assumptions, focus: str | None, x_axis:
         base_overrides["blend_weight"] = 1.0 if a.mu_mode == "historical" else 0.0
         notes.append(f"mu_mode '{a.mu_mode}' is shown as blend weight {base_overrides['blend_weight']:g} on this map")
         a = a.with_(mu_mode="blend", blend_weight=base_overrides["blend_weight"])
-    z, outcome = [], []
-    for y in ys:
-        zrow, orow = [], []
-        for x in xs:
-            r = run(current, proposed, a.with_(**{x_axis: x, y_axis: y}), focus)
-            zrow.append(r["net_benefit"])
-            orow.append(r["outcome"])
-        z.append(zrow)
-        outcome.append(orow)
+    points = [a.with_(**{x_axis: x, y_axis: y}) for y in ys for x in xs]
+    unique_points = list(dict.fromkeys(points))
+    values = _stress_net_benefits(current, proposed, a, focus, unique_points, np.array([1.0]))[0]
+    by_point = dict(zip(unique_points, values))
+    z = np.array([by_point[point] for point in points]).reshape(len(ys), len(xs)).tolist()
+    band = a.neutral_band / 100
+    outcome = [[classify(net, band) for net in row] for row in z]
     return {
         "focus": focus,
         "x": {"axis": x_axis, "label": MAP_AXES[x_axis]["label"], "values": xs},

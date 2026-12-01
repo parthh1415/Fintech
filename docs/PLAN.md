@@ -2,7 +2,7 @@
 
 **Team:** Parth, Aha, Sunny, JP · **Window:** Wed 18 Nov to Tue 1 Dec 2026 · **Read first:** [CONCEPT.md](CONCEPT.md)
 
-> Heads-up: **Thursday 26 Nov is Thanksgiving.** The plan treats 25 to 27 Nov as light days. Feature freeze lands *before* it.
+> **Update 28 Nov:** the schedule in §6 slipped and is superseded by [docs/implementation/README.md](implementation/README.md) (integration Sun 29 Nov 6 pm, freeze Mon 30 Nov 2 pm, present Tue 1 Dec). Scope, decisions (§3) and the demo (§8) still stand.
 
 ---
 
@@ -42,7 +42,7 @@ Brokerage import, individual stocks, taxes, live data, user accounts, ML models,
 | API | FastAPI | Parth |
 | Frontend | Next.js (App Router, TypeScript), Tailwind, Recharts | JP |
 
-Repo layout (folders we'll create; none exist yet):
+Repo layout (`backend/` exists on main; `frontend/` is JP's to create):
 - `backend/`: engine package, API, data folder, tests
 - `frontend/`: Next.js app (one component per page section so nobody collides)
 - `docs/`: this plan, the concept, the API contract, sample API responses
@@ -92,7 +92,9 @@ Test fractions α = 0, 5%, 10% … 100% of the proposed change. For each α repo
 - turnover
 - largest weight
 
-**Recommended step** = the α with the best 25th-percentile net benefit, with ties going to the smaller move. Doing nothing scores exactly 0, so a change has to win in at least three quarters of the tested scenarios to be recommended.
+**Recommended step** = the α with the best 25th-percentile net benefit, with ties going to the smaller move. It only counts if that 25th percentile **clears the neutral band**, meaning the move genuinely helps (net > band) in at least three quarters of the tested scenarios. Otherwise doing nothing wins. (Tightened on 28 Nov after review: "barely positive" used to count.)
+
+Walk-forward validation uses **historical** expected returns for the audited step rule. The long-run assumptions were written in 2026, so using them for past decisions would be look-ahead. Past-date window sets drop duplicate spans.
 
 ### Verdict rules
 | Code | Rule |
@@ -128,6 +130,8 @@ Same inputs + same data = same ID.
 
 ## 4. What we learned from a throwaway prototype (re-verify, don't trust blindly)
 
+> **Superseded 28 Nov.** These are the 17 Nov prototype's numbers. The current stand-in engine (`backend/hedgewise/standin/`) is meant to be **adopted, not rebuilt**, and its numbers on fresh data are in [context/parth.md](../context/parth.md) ("Demo numbers") and [docs/api-samples/](api-samples/). Today's demo case: net −0.38%/yr, break-even XLK ≥ 14.2%/yr, label reads "helps" from 14.7%/yr.
+
 We built a quick prototype on 17 Nov to sanity-check this plan, then deleted it so the team builds from scratch. Use these numbers only as a sanity check for your own implementation:
 
 - **The demo case is a good story.** Current $20k = SPY 40%, XLK 20%, VEA 10%, AGG 25%, GLD 5%. Proposed: XLK → 40%. At default assumptions:
@@ -138,7 +142,7 @@ We built a quick prototype on 17 Nov to sanity-check this plan, then deleted it 
   - helps in ≈ **27%** of the 60 scenarios
   - action: **keep current**
 
-  Moving the return slider up about 1.5 points flips it. That's exactly the live moment we want.
+  Moving the return slider up about 1.5 points flips it. That's exactly the live moment we want. (On 28 Nov data: +1.9 pp to break even, +2.4 pp until it reads "helps".)
 - **Performance is not a concern:**
   - a full audit took about 0.3 s
   - a 2-D map took about 0.05 s, so sliders can call the server live
@@ -209,6 +213,8 @@ Single-page flow, one component per section:
 
 ## 6. Timeline
 
+> **Superseded 28 Nov. Current schedule: [docs/implementation/README.md](implementation/README.md).**
+
 | Date | Day | Milestone |
 |---|---|---|
 | Wed 18 Nov | 1 | Kickoff: walk through this plan, confirm owners, freeze [API_CONTRACT.md](API_CONTRACT.md) v1, everyone creates their folders on their branch |
@@ -238,7 +244,7 @@ Single-page flow, one component per section:
 ## 8. Demo script (≈ 3 minutes)
 1. **Story:** "An investing tool told me to raise tech from 20% to 40%." The demo portfolio is prefilled; click Run.
 2. **Verdict:** it hurts under our base assumptions and only helps in about a quarter of the tested scenarios. Read the one-line summary aloud.
-3. **Hand the judge the slider:** "What do you think tech will return?" They drag it up. Past the break-even the verdict flips live, and the sentence updates.
+3. **Hand the judge the slider:** "What do you think tech will return?" They drag it up. At the break-even (≈ 14.2%) the net benefit crosses zero and reads "neutral"; past ≈ 14.7% it clears the 0.10% band and reads "helps". The slider shows both marks, so the neutral zone in between is expected, not a bug.
 4. **Map:** show the whole region where the change helps vs hurts, with the model printed underneath.
 5. **Smaller step:** show whether a partial move holds up better than the full one or doing nothing.
 6. **History check:** show the three strategies honestly, including where the audited version gave up return.
@@ -253,7 +259,9 @@ Single-page flow, one component per section:
 |---|---|
 | Yahoo or yfinance breaks during the 2 weeks | We use the committed CSV snapshot; refetch is optional |
 | Return assumptions look made up | Sunny cites a published source; the report shows it |
+| "Why daily covariance?" (on the demo, monthly data softens HURTS to NO_MEANINGFUL_BENEFIT) | It's standard and it's disclosed in the report's limits. Sunny reports the weekly/monthly effect in EVALUATION.md |
+| "Your 14.2% hurdle is below XLK's actual CAGR" | The hurdle is an **arithmetic average** return (what mean-variance uses); the report says so, and a compound growth rate runs about σ²/2 lower |
 | Validation shows audited < do nothing | Present it honestly; frame the product as decision transparency, and show the vol/turnover/cost trade-off |
 | "Isn't this just PortfolioPilot?" | Point to the do-nothing baseline, reversal points, smaller steps, reproducible report ([CONCEPT.md](CONCEPT.md)) |
-| Integration crunch | Contract frozen on day 1, sample JSON on day 2, two integration days, freeze before Thanksgiving |
+| Integration crunch | Contract frozen on day 1, sample JSON on day 2, integration Sun 29 Nov, freeze Mon 30 Nov 2 pm (see docs/implementation/) |
 | Someone gets blocked | Write it under "Blocked on" in your `context/` file on main; Parth checks those every morning |

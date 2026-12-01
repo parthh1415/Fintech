@@ -1,0 +1,18 @@
+{
+  "_note": "Expected returns below are PLACEHOLDERS chosen by the team, not forecasts and not yet sourced. Annual nominal %. Sunny replaces them with a cited published capital-market-assumptions source (PLAN.md section 5) and updates assumption_source. Set return_type to 'geometric' if the source quotes compound (geometric) returns; the engine then converts with mu_arith = mu_geo + variance/2 per window.",
+  "assumption_source": "PLACEHOLDER v0: team-chosen, not yet sourced",
+  "return_type": "arithmetic",
+  "assets": [
+    {"ticker": "SPY", "name": "US Large Cap (S&P 500)", "group": "US Equity", "expected_return": 6.5},
+    {"ticker": "XLK", "name": "US Technology Sector", "group": "Technology", "expected_return": 7.0},
+    {"ticker": "IWM", "name": "US Small Cap (Russell 2000)", "group": "US Equity", "expected_return": 7.0},
+    {"ticker": "XLV", "name": "US Health Care Sector", "group": "Defensive Equity", "expected_return": 6.5},
+    {"ticker": "VEA", "name": "International Developed Equity", "group": "Intl Equity", "expected_return": 7.0},
+    {"ticker": "VWO", "name": "Emerging Markets Equity", "group": "Intl Equity", "expected_return": 7.5},
+    {"ticker": "VNQ", "name": "US Real Estate (REITs)", "group": "Real Assets", "expected_return": 6.5},
+    {"ticker": "GLD", "name": "Gold", "group": "Real Assets", "expected_return": 3.5},
+    {"ticker": "AGG", "name": "US Aggregate Bonds", "group": "Bonds", "expected_return": 4.5},
+    {"ticker": "TLT", "name": "Long-Term US Treasuries", "group": "Bonds", "expected_return": 4.5},
+    {"ticker": "SHY", "name": "Short-Term US Treasuries (cash-like)", "group": "Cash", "expected_return": 3.8}
+  ]
+}

@@ -335,6 +335,8 @@
   "Each decision only uses price data from before its rebalance date.",
   "The audited step rule uses historical returns only in this test: the long-run assumptions were written in 2026, so using them for past decisions would leak the future.",
   "The audited strategy only trades once all 6 distinct history windows exist (before that, most windows are the same years the recommender optimised on, so the check would be circular). Until then it holds its starting portfolio.",
+  "Historical audit uses 10% trade steps and return shifts -2, 0, +2 pp; live audit uses 5% steps and -2, -1, 0, +1, +2 pp.",
+  "Covariance frequency: daily; expected returns always use daily arithmetic means times 252.",
   "A stable strategy can still perform badly; read return, risk and drawdown together."
  ]
 }

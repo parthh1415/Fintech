@@ -53,7 +53,7 @@ Stand-ins already work: `backend/hedgewise/standin/estimation.py` and `standin/v
 5. Write `docs/EVALUATION.md`:
    - method (walk-forward, recommender, strategies, costs, no look-ahead)
    - the results table from step 3
-   - what it shows: the audit cuts turnover, costs, volatility and drawdown, and in this sample gave up return
+   - what it shows: report the measured comparisons: audited trades/costs versus follow; do-nothing has zero trades; do not claim improved volatility or drawdown unless the recomputed results support it
    - limitations: one sample path, no taxes, a naive recommender, one objective
    - Keep it to one page. It becomes a slide.
 6. **User testing, 3–5 people, ~10 minutes each.** Show the demo case, then ask:

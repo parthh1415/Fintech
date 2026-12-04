@@ -5,6 +5,9 @@ wired in, they must pass unchanged; that's how we know the swap didn't
 change the maths. Most checks plug a closed form back in, or compare a fast
 path against brute force.
 """
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -56,10 +59,15 @@ def test_net_benefit_by_hand(pair):
     r = run(cur, prop, a, FOCUS)
     w = next(x for x in windows() if x.id == a.window)
     rets = daily_returns().loc[w.start:w.end]
-    mu = 0.5 * rets.mean() * 252 + 0.5 * pd.Series({"SPY": .065, "XLK": .07, "IWM": .07, "XLV": .065, "VEA": .07,
-                                                     "VWO": .075, "VNQ": .065, "GLD": .035, "AGG": .045,
-                                                     "TLT": .045, "SHY": .038})
+    # Read the committed source inputs directly, independently of the estimator.
+    # The old hard-coded values were unsourced placeholders; source updates must
+    # still pass this independent mean/covariance/utility calculation.
+    universe = json.loads((Path(__file__).parents[1] / "data/universe.json").read_text())
+    assumed = pd.Series({x["ticker"]: x["expected_return"] / 100 for x in universe["assets"]}).reindex(rets.columns)
     sig = rets.cov().values * 252
+    if universe["return_type"] == "geometric":
+        assumed += np.diag(sig) / 2
+    mu = .5 * rets.mean() * 252 + .5 * assumed
     u = lambda x: x @ mu.values - 1.5 * x @ sig @ x  # noqa: E731
     cost = 10 / 1e4 * np.abs(prop.values - cur.values).sum() / 3
     assert r["net_benefit"] == pytest.approx(u(prop.values) - u(cur.values) - cost, abs=1e-7)
@@ -236,8 +244,9 @@ def test_map_rejects_bad_axes(pair):
 # ---------------------------------------------------------------- validation
 
 def test_geometric_assumptions_get_converted(monkeypatch):
-    from hedgewise.standin import estimation as est_mod
+    from hedgewise import estimation as est_mod
     w = windows()[1]
+    monkeypatch.setattr(est_mod, "assumption_return_type", lambda: "arithmetic")
     arith = est_mod.estimate(w, "assumptions")
     monkeypatch.setattr(est_mod, "assumption_return_type", lambda: "geometric")
     geo = est_mod.estimate(w, "assumptions")

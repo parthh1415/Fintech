@@ -1,0 +1,107 @@
+{
+  "action": {
+    "alpha": 0.0,
+    "kind": "keep_current",
+    "row": {
+      "alpha": 0.0,
+      "base_net_benefit": 0.0,
+      "hit_rate": 0.0,
+      "hurt_rate": 0.0,
+      "largest_weight": 0.4,
+      "median_net_benefit": 0.0,
+      "p25_net_benefit": 0.0,
+      "share_of_full_benefit": null,
+      "turnover": 0.0,
+      "weights": {
+        "AGG": 0.25,
+        "GLD": 0.05,
+        "SPY": 0.4,
+        "VEA": 0.1,
+        "XLK": 0.2
+      },
+      "worst_net_benefit": 0.0
+    },
+    "weights": {
+      "AGG": 0.25,
+      "GLD": 0.05,
+      "SPY": 0.4,
+      "VEA": 0.1,
+      "XLK": 0.2
+    }
+  },
+  "base": {
+    "cost_drag": 0.00013333333333333337,
+    "current": {
+      "expected_return": 0.09060395174101629,
+      "variance": 0.020311505795822346,
+      "volatility": 0.14251844019572465
+    },
+    "delta_expected_return": 0.012343746931370136,
+    "delta_risk_penalty": -0.014166024428701168,
+    "delta_volatility": 0.029979449883032888,
+    "focus_expected_return": 0.13997893946649687,
+    "gross_benefit": -0.0018222774973310277,
+    "net_benefit": -0.001955610830664361,
+    "one_off_cost": 0.0004000000000000001,
+    "outcome": "hurts",
+    "proposed": {
+      "expected_return": 0.10294769867238643,
+      "variance": 0.029755522081623124,
+      "volatility": 0.17249789007875754
+    },
+    "turnover": 0.4000000000000001,
+    "utility_current": 0.06013669304728277,
+    "utility_proposed": 0.058314415549951745
+  },
+  "slider_result": {
+    "cost_drag": 0.00013333333333333337,
+    "current": {
+      "expected_return": 0.09375956257168065,
+      "variance": 0.020311505795822346,
+      "volatility": 0.14251844019572465
+    },
+    "delta_expected_return": 0.015499357762034496,
+    "delta_risk_penalty": -0.014166024428701168,
+    "delta_volatility": 0.029979449883032888,
+    "focus_expected_return": 0.15575699361981868,
+    "gross_benefit": 0.0013333333333333391,
+    "net_benefit": 0.0012000000000000057,
+    "one_off_cost": 0.0004000000000000001,
+    "outcome": "helps",
+    "proposed": {
+      "expected_return": 0.10925892033371515,
+      "variance": 0.029755522081623124,
+      "volatility": 0.17249789007875754
+    },
+    "turnover": 0.4000000000000001,
+    "utility_current": 0.06329230387794713,
+    "utility_proposed": 0.06462563721128047
+  },
+  "test_slider_shift_pp": 1.5778054153321805,
+  "thresholds": {
+    "cost_breakeven_bps": null,
+    "focus": "XLK",
+    "focus_weight_change": 0.2,
+    "gross_benefit": -0.0018222774973310277,
+    "min_horizon_years": null,
+    "return_breakeven": {
+      "assumed_focus_return": 0.13997893946649687,
+      "direction": "above",
+      "required_focus_return": 0.14975699361981867,
+      "required_focus_return_to_help": 0.15475699361981868,
+      "shift_to_breakeven": 0.009778054153321804,
+      "shift_to_help": 0.014778054153321805
+    },
+    "risk_aversion_breakeven": {
+      "helps_when": "below",
+      "status": "threshold",
+      "value": 2.5858518724486625
+    }
+  },
+  "verdict": {
+    "code": "HURTS",
+    "headline": "Not supported: under your own assumptions the change is worse than doing nothing.",
+    "hit_rate": 0.36666666666666664,
+    "hurt_rate": 0.43333333333333335
+  }
+}

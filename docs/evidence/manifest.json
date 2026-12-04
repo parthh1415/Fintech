@@ -1,0 +1,473 @@
+{
+  "assumptions": {
+    "blend_weight": 0.5,
+    "cost_bps": 10.0,
+    "horizon_years": 3.0,
+    "mu_mode": "blend",
+    "neutral_band": 0.1,
+    "return_shift": 0.0,
+    "risk_aversion": 3.0,
+    "window": "recent_5y"
+  },
+  "attempts": [
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "baseline.json",
+      "name": "baseline",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "rebalance_months_6.json",
+      "name": "rebalance_months_6",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 6
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "rebalance_months_24.json",
+      "name": "rebalance_months_24",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 24
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "lookback_years_1.json",
+      "name": "lookback_years_1",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2008-07-28"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 1,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "lookback_years_5.json",
+      "name": "lookback_years_5",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2012-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 5,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "min_audit_windows_4.json",
+      "name": "min_audit_windows_4",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 4,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "min_audit_windows_5.json",
+      "name": "min_audit_windows_5",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 5,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "covariance_frequency_weekly.json",
+      "name": "covariance_frequency_weekly",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "weekly",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "covariance_frequency_monthly.json",
+      "name": "covariance_frequency_monthly",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "monthly",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 2,
+        "window": "recent_5y"
+      },
+      "file": "risk_aversion_2.json",
+      "name": "risk_aversion_2",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 5,
+        "window": "recent_5y"
+      },
+      "file": "risk_aversion_5.json",
+      "name": "risk_aversion_5",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 25,
+        "GLD": 5,
+        "SPY": 40,
+        "VEA": 10,
+        "XLK": 20
+      },
+      "status": "success"
+    },
+    {
+      "assumptions": {
+        "blend_weight": 0.5,
+        "cost_bps": 10.0,
+        "horizon_years": 3.0,
+        "mu_mode": "blend",
+        "neutral_band": 0.1,
+        "return_shift": 0.0,
+        "risk_aversion": 3,
+        "window": "recent_5y"
+      },
+      "file": "start_60_40.json",
+      "name": "start_60_40",
+      "period": {
+        "end": "2026-11-27",
+        "start": "2010-07-27"
+      },
+      "settings": {
+        "covariance_frequency": "daily",
+        "lookback_years": 3,
+        "max_weight": 0.6,
+        "min_audit_windows": 6,
+        "rebalance_months": 12
+      },
+      "start_weights": {
+        "AGG": 40,
+        "SPY": 60
+      },
+      "status": "success"
+    }
+  ],
+  "base_git_commit": "af84179a2109fa981ea4aff8583bb149837cd7c8",
+  "baseline": {
+    "covariance_frequency": "daily",
+    "lookback_years": 3,
+    "max_weight": 0.6,
+    "min_audit_windows": 6,
+    "rebalance_months": 12
+  },
+  "data": {
+    "assumption_source": "J.P. Morgan Asset Management, 2026 Long-Term Capital Market Assumptions, 30th edition, published 2025-10-20; estimates 2025-09-30; USD matrix pp. 82-83 and gold p. 60. https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/institutional/insights/portfolio-insights/ltcma-full-report.pdf?countryCode=us&languageCode=en&roleCode=institutional#page=82",
+    "first_date": "2007-07-27",
+    "last_date": "2026-11-27",
+    "prices_sha256": "21995c74e425f31bc73a064ce652230c802862d3b1a11a9ea9c56e0f3525215a",
+    "source": "Yahoo Finance daily adjusted closes via yfinance (backend/scripts/fetch_prices.py)",
+    "tickers": [
+      "SPY",
+      "XLK",
+      "IWM",
+      "XLV",
+      "VEA",
+      "VWO",
+      "VNQ",
+      "GLD",
+      "AGG",
+      "TLT",
+      "SHY"
+    ],
+    "trading_days": 4866,
+    "universe_sha256": "7c4a6137d3594a490424d173abbd4edc70265ac6b834615e067422605d3e31ca"
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pytest": "9.2.0",
+    "scipy": "1.18.1"
+  },
+  "design": "one-factor-at-a-time; 12 variants; not factorial; retain native start dates",
+  "generated_at": "2026-12-03T19:13:17.752348+00:00",
+  "python": "3.13.18",
+  "source": {
+    "files": {
+      "backend/hedgewise/__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+      "backend/hedgewise/api.py": "551e0dfc7e4dab8bbf8ac2987c8e11629a04ad2ecac739b1a07e749085b246f0",
+      "backend/hedgewise/data.py": "6b19ace96df753c865cc8e02570e24d26aeac2a585f3baa1263a3bec5744cfa8",
+      "backend/hedgewise/engine.py": "47fe5f656f89943b1ee1bc1ac4c265b1db08059ccc9092f71035f415f8651649",
+      "backend/hedgewise/estimation.py": "60e160a23d44908d3d49700c6a6754923b13c6dde9b9c8714040a3dd36f73227",
+      "backend/hedgewise/explain.py": "2984e15c3614a8285a7ffceef5cab8316ed7ed978f692da134cd78dac7495df2",
+      "backend/hedgewise/report.py": "d7c01169b5e311cce2331e34db98d9c93a03140ccab3ae6f89cca3af248f361d",
+      "backend/hedgewise/standin/__init__.py": "85a0cf9484854dd7cea634d4d59db87f83e77915c5f07159beb5c03ca1addf30",
+      "backend/hedgewise/standin/audit.py": "870dd2767cc714b498f27042dd6b07b3a3164e6c4ab086c3d77941eb920af0cd",
+      "backend/hedgewise/standin/estimation.py": "f32fa3864aef6632aecb5081aff684323be2133ea155d90d10462baf4fb6c1d2",
+      "backend/hedgewise/standin/objective.py": "56ea2df778d7dbc240395d25871e404ee20e837fad21d790c88416b2b2834a1a",
+      "backend/hedgewise/standin/validation.py": "3b9b9a3f319d9ca3dd05e99016bd2a89df5bf7ec758b2bbe2c9b80d497127a7a",
+      "backend/hedgewise/validation.py": "ceb52d893480c5b7d63509cab31a71d4a8491b8e3097da79b78c97e4a1c69fe1",
+      "backend/requirements.lock": "5f67d1cfb726e1bd3d9dd234b203603e3f686a99debf1fde12c9daf07eb0c9bd",
+      "backend/scripts/evaluate.py": "4535f68cef35c93ef0f08dd1d49669a5899ce1e18de25deb324c4e319ac307be"
+    },
+    "sha256": "ab5a8d035a473b88c338212f38b50597339e1f668ee7469230960e4ce799b4ab"
+  },
+  "starting_portfolio": {
+    "AGG": 25,
+    "GLD": 5,
+    "SPY": 40,
+    "VEA": 10,
+    "XLK": 20
+  }
+}

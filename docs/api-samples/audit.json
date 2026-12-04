@@ -12,27 +12,27 @@
  },
  "base": {
   "current": {
-   "expected_return": 0.08116767105608472,
+   "expected_return": 0.09060395174101629,
    "volatility": 0.14251844019572465,
    "variance": 0.020311505795822346
   },
   "proposed": {
-   "expected_return": 0.09164546625238998,
+   "expected_return": 0.10294769867238643,
    "volatility": 0.17249789007875754,
    "variance": 0.029755522081623124
   },
-  "utility_current": 0.0507004123623512,
-  "utility_proposed": 0.047012183129955296,
-  "delta_expected_return": 0.010477795196305262,
+  "utility_current": 0.06013669304728277,
+  "utility_proposed": 0.058314415549951745,
+  "delta_expected_return": 0.012343746931370136,
   "delta_volatility": 0.029979449883032888,
   "delta_risk_penalty": -0.014166024428701168,
-  "gross_benefit": -0.0036882292323959023,
+  "gross_benefit": -0.0018222774973310277,
   "turnover": 0.4000000000000001,
   "one_off_cost": 0.0004000000000000001,
   "cost_drag": 0.00013333333333333337,
-  "net_benefit": -0.0038215625657292357,
+  "net_benefit": -0.001955610830664361,
   "outcome": "hurts",
-  "focus_expected_return": 0.12307885184130576
+  "focus_expected_return": 0.13997893946649687
  },
  "portfolios": {
   "current": {
@@ -43,9 +43,9 @@
     "GLD": 0.05,
     "AGG": 0.25
    },
-   "expected_return": 0.08116767105608472,
+   "expected_return": 0.09060395174101629,
    "volatility": 0.14251844019572465,
-   "risk_adjusted_return": 0.0507004123623512,
+   "risk_adjusted_return": 0.06013669304728277,
    "largest_holding": "SPY",
    "largest_weight": 0.4,
    "effective_holdings": 3.6363636363636362,
@@ -65,9 +65,9 @@
     "GLD": 0.0375,
     "AGG": 0.1875
    },
-   "expected_return": 0.09164546625238998,
+   "expected_return": 0.10294769867238643,
    "volatility": 0.17249789007875754,
-   "risk_adjusted_return": 0.047012183129955296,
+   "risk_adjusted_return": 0.058314415549951745,
    "largest_holding": "XLK",
    "largest_weight": 0.4,
    "effective_holdings": 3.4224598930481283,
@@ -87,9 +87,9 @@
     "GLD": 0.05,
     "AGG": 0.25
    },
-   "expected_return": 0.08116767105608472,
+   "expected_return": 0.09060395174101629,
    "volatility": 0.14251844019572465,
-   "risk_adjusted_return": 0.0507004123623512,
+   "risk_adjusted_return": 0.06013669304728277,
    "largest_holding": "SPY",
    "largest_weight": 0.4,
    "effective_holdings": 3.6363636363636362,
@@ -106,21 +106,21 @@
   "focus": "XLK",
   "focus_weight_change": 0.2,
   "return_breakeven": {
-   "required_focus_return": 0.14218666466995195,
-   "required_focus_return_to_help": 0.14718666466995195,
-   "assumed_focus_return": 0.12307885184130576,
-   "shift_to_breakeven": 0.019107812828646178,
-   "shift_to_help": 0.02410781282864618,
+   "required_focus_return": 0.14975699361981867,
+   "required_focus_return_to_help": 0.15475699361981868,
+   "assumed_focus_return": 0.13997893946649687,
+   "shift_to_breakeven": 0.009778054153321804,
+   "shift_to_help": 0.014778054153321805,
    "direction": "above"
   },
   "cost_breakeven_bps": null,
   "risk_aversion_breakeven": {
-   "value": 2.19069123769407,
+   "value": 2.5858518724486625,
    "helps_when": "below",
    "status": "threshold"
   },
   "min_horizon_years": null,
-  "gross_benefit": -0.0036882292323959023
+  "gross_benefit": -0.0018222774973310277
  },
  "windows": [
   {
@@ -129,12 +129,12 @@
    "start": "2023-11-27",
    "end": "2026-11-27",
    "is_base": false,
-   "net_benefit": -0.00440888282650101,
-   "delta_expected_return": 0.010038771225906809,
+   "net_benefit": -0.0024214334926744444,
+   "delta_expected_return": 0.012026220559733389,
    "delta_volatility": 0.03192261428834553,
    "outcome": "hurts",
    "focus_historical_return": 0.2273674502627138,
-   "focus_expected_return": 0.14868372513135691
+   "focus_expected_return": 0.16547668917697772
   },
   {
    "id": "recent_5y",
@@ -142,12 +142,12 @@
    "start": "2021-11-27",
    "end": "2026-11-27",
    "is_base": true,
-   "net_benefit": -0.0038215625657292357,
-   "delta_expected_return": 0.010477795196305262,
+   "net_benefit": -0.001955610830664361,
+   "delta_expected_return": 0.012343746931370136,
    "delta_volatility": 0.029979449883032888,
    "outcome": "hurts",
    "focus_historical_return": 0.17615770368261152,
-   "focus_expected_return": 0.12307885184130576
+   "focus_expected_return": 0.13997893946649687
   },
   {
    "id": "recent_10y",
@@ -155,12 +155,12 @@
    "start": "2016-11-27",
    "end": "2026-11-27",
    "is_base": false,
-   "net_benefit": 0.0016561770427045422,
-   "delta_expected_return": 0.014332845633806393,
+   "net_benefit": 0.003124432127774384,
+   "delta_expected_return": 0.015801100718876235,
    "delta_volatility": 0.02710974095719257,
    "outcome": "helps",
    "focus_historical_return": 0.23356753296811017,
-   "focus_expected_return": 0.1517837664840551
+   "focus_expected_return": 0.1667626457596263
   },
   {
    "id": "full",
@@ -168,12 +168,12 @@
    "start": "2007-07-27",
    "end": "2026-11-27",
    "is_base": false,
-   "net_benefit": -0.00016845017539454055,
-   "delta_expected_return": 0.009900202053771859,
+   "net_benefit": 0.0005865272802884824,
+   "delta_expected_return": 0.010655179509454882,
    "delta_volatility": 0.021284061503100804,
    "outcome": "neutral",
    "focus_historical_return": 0.17131799088693175,
-   "focus_expected_return": 0.12065899544346588
+   "focus_expected_return": 0.13341873289639347
   },
   {
    "id": "ex_recent_3y",
@@ -181,12 +181,12 @@
    "start": "2007-07-27",
    "end": "2023-11-27",
    "is_base": false,
-   "net_benefit": 0.0005997306322558646,
-   "delta_expected_return": 0.00986643626593843,
+   "net_benefit": 0.001129007466322953,
+   "delta_expected_return": 0.010395713100005519,
    "delta_volatility": 0.019432991912782055,
-   "outcome": "neutral",
+   "outcome": "helps",
    "focus_historical_return": 0.1609979530648491,
-   "focus_expected_return": 0.11549897653242455
+   "focus_expected_return": 0.12751947027021857
   },
   {
    "id": "early_2007_2015",
@@ -194,259 +194,259 @@
    "start": "2007-07-27",
    "end": "2015-12-31",
    "is_base": false,
-   "net_benefit": -0.002842025579727029,
-   "delta_expected_return": 0.004756460466379536,
+   "net_benefit": -0.0028246025090060004,
+   "delta_expected_return": 0.004773883537100565,
    "delta_volatility": 0.015387056014991157,
    "outcome": "hurts",
    "focus_historical_return": 0.09954405265460252,
-   "focus_expected_return": 0.08477202632730127
+   "focus_expected_return": 0.0957868395524411
   }
  ],
  "return_curve": [
   {
    "shift": -5.0,
-   "focus_expected_return": 0.07307885184130576,
-   "net_benefit": -0.01382156256572923,
+   "focus_expected_return": 0.08997893946649686,
+   "net_benefit": -0.011955610830664355,
    "outcome": "hurts"
   },
   {
    "shift": -4.75,
-   "focus_expected_return": 0.07557885184130576,
-   "net_benefit": -0.01332156256572923,
+   "focus_expected_return": 0.09247893946649687,
+   "net_benefit": -0.011455610830664355,
    "outcome": "hurts"
   },
   {
    "shift": -4.5,
-   "focus_expected_return": 0.07807885184130577,
-   "net_benefit": -0.012821562565729229,
+   "focus_expected_return": 0.09497893946649687,
+   "net_benefit": -0.010955610830664354,
    "outcome": "hurts"
   },
   {
    "shift": -4.25,
-   "focus_expected_return": 0.08057885184130575,
-   "net_benefit": -0.012321562565729229,
+   "focus_expected_return": 0.09747893946649686,
+   "net_benefit": -0.010455610830664368,
    "outcome": "hurts"
   },
   {
    "shift": -4.0,
-   "focus_expected_return": 0.08307885184130576,
-   "net_benefit": -0.011821562565729228,
+   "focus_expected_return": 0.09997893946649686,
+   "net_benefit": -0.009955610830664367,
    "outcome": "hurts"
   },
   {
    "shift": -3.75,
-   "focus_expected_return": 0.08557885184130576,
-   "net_benefit": -0.011321562565729228,
+   "focus_expected_return": 0.10247893946649686,
+   "net_benefit": -0.009455610830664367,
    "outcome": "hurts"
   },
   {
    "shift": -3.5,
-   "focus_expected_return": 0.08807885184130576,
-   "net_benefit": -0.010821562565729227,
+   "focus_expected_return": 0.10497893946649686,
+   "net_benefit": -0.008955610830664366,
    "outcome": "hurts"
   },
   {
    "shift": -3.25,
-   "focus_expected_return": 0.09057885184130576,
-   "net_benefit": -0.010321562565729227,
+   "focus_expected_return": 0.10747893946649686,
+   "net_benefit": -0.008455610830664366,
    "outcome": "hurts"
   },
   {
    "shift": -3.0,
-   "focus_expected_return": 0.09307885184130577,
-   "net_benefit": -0.009821562565729226,
+   "focus_expected_return": 0.10997893946649687,
+   "net_benefit": -0.007955610830664366,
    "outcome": "hurts"
   },
   {
    "shift": -2.75,
-   "focus_expected_return": 0.09557885184130577,
-   "net_benefit": -0.009321562565729226,
+   "focus_expected_return": 0.11247893946649687,
+   "net_benefit": -0.007455610830664366,
    "outcome": "hurts"
   },
   {
    "shift": -2.5,
-   "focus_expected_return": 0.09807885184130577,
-   "net_benefit": -0.008821562565729225,
+   "focus_expected_return": 0.11497893946649687,
+   "net_benefit": -0.0069556108306643655,
    "outcome": "hurts"
   },
   {
    "shift": -2.25,
-   "focus_expected_return": 0.10057885184130577,
-   "net_benefit": -0.008321562565729225,
+   "focus_expected_return": 0.11747893946649687,
+   "net_benefit": -0.006455610830664365,
    "outcome": "hurts"
   },
   {
    "shift": -2.0,
-   "focus_expected_return": 0.10307885184130576,
-   "net_benefit": -0.007821562565729238,
+   "focus_expected_return": 0.11997893946649686,
+   "net_benefit": -0.005955610830664365,
    "outcome": "hurts"
   },
   {
    "shift": -1.75,
-   "focus_expected_return": 0.10557885184130576,
-   "net_benefit": -0.007321562565729239,
+   "focus_expected_return": 0.12247893946649686,
+   "net_benefit": -0.005455610830664364,
    "outcome": "hurts"
   },
   {
    "shift": -1.5,
-   "focus_expected_return": 0.10807885184130576,
-   "net_benefit": -0.006821562565729238,
+   "focus_expected_return": 0.12497893946649687,
+   "net_benefit": -0.004955610830664364,
    "outcome": "hurts"
   },
   {
    "shift": -1.25,
-   "focus_expected_return": 0.11057885184130577,
-   "net_benefit": -0.006321562565729238,
+   "focus_expected_return": 0.12747893946649685,
+   "net_benefit": -0.004455610830664363,
    "outcome": "hurts"
   },
   {
    "shift": -1.0,
-   "focus_expected_return": 0.11307885184130577,
-   "net_benefit": -0.0058215625657292375,
+   "focus_expected_return": 0.12997893946649686,
+   "net_benefit": -0.003955610830664363,
    "outcome": "hurts"
   },
   {
    "shift": -0.75,
-   "focus_expected_return": 0.11557885184130576,
-   "net_benefit": -0.005321562565729237,
+   "focus_expected_return": 0.13247893946649686,
+   "net_benefit": -0.0034556108306643624,
    "outcome": "hurts"
   },
   {
    "shift": -0.5,
-   "focus_expected_return": 0.11807885184130576,
-   "net_benefit": -0.004821562565729237,
+   "focus_expected_return": 0.13497893946649686,
+   "net_benefit": -0.002955610830664362,
    "outcome": "hurts"
   },
   {
    "shift": -0.25,
-   "focus_expected_return": 0.12057885184130576,
-   "net_benefit": -0.004321562565729236,
+   "focus_expected_return": 0.13747893946649686,
+   "net_benefit": -0.0024556108306643615,
    "outcome": "hurts"
   },
   {
    "shift": 0.0,
-   "focus_expected_return": 0.12307885184130576,
-   "net_benefit": -0.0038215625657292357,
+   "focus_expected_return": 0.13997893946649687,
+   "net_benefit": -0.001955610830664361,
    "outcome": "hurts"
   },
   {
    "shift": 0.25,
-   "focus_expected_return": 0.12557885184130577,
-   "net_benefit": -0.0033215625657292353,
+   "focus_expected_return": 0.14247893946649687,
+   "net_benefit": -0.0014556108306643606,
    "outcome": "hurts"
   },
   {
    "shift": 0.5,
-   "focus_expected_return": 0.12807885184130577,
-   "net_benefit": -0.002821562565729235,
-   "outcome": "hurts"
+   "focus_expected_return": 0.14497893946649687,
+   "net_benefit": -0.0009556108306643602,
+   "outcome": "neutral"
   },
   {
    "shift": 0.75,
-   "focus_expected_return": 0.13057885184130577,
-   "net_benefit": -0.0023215625657292344,
-   "outcome": "hurts"
+   "focus_expected_return": 0.14747893946649687,
+   "net_benefit": -0.00045561083066435974,
+   "outcome": "neutral"
   },
   {
    "shift": 1.0,
-   "focus_expected_return": 0.13307885184130577,
-   "net_benefit": -0.001821562565729234,
-   "outcome": "hurts"
+   "focus_expected_return": 0.14997893946649687,
+   "net_benefit": 4.4389169335640736e-05,
+   "outcome": "neutral"
   },
   {
    "shift": 1.25,
-   "focus_expected_return": 0.13557885184130578,
-   "net_benefit": -0.0013215625657292335,
-   "outcome": "hurts"
+   "focus_expected_return": 0.15247893946649688,
+   "net_benefit": 0.0005443891693356342,
+   "outcome": "neutral"
   },
   {
    "shift": 1.5,
-   "focus_expected_return": 0.13807885184130575,
-   "net_benefit": -0.0008215625657292331,
-   "outcome": "neutral"
+   "focus_expected_return": 0.15497893946649688,
+   "net_benefit": 0.0010443891693356347,
+   "outcome": "helps"
   },
   {
    "shift": 1.75,
-   "focus_expected_return": 0.14057885184130575,
-   "net_benefit": -0.0003215625657292326,
-   "outcome": "neutral"
+   "focus_expected_return": 0.15747893946649688,
+   "net_benefit": 0.001544389169335635,
+   "outcome": "helps"
   },
   {
    "shift": 2.0,
-   "focus_expected_return": 0.14307885184130575,
-   "net_benefit": 0.00017843743427076785,
-   "outcome": "neutral"
+   "focus_expected_return": 0.15997893946649686,
+   "net_benefit": 0.0020443891693356494,
+   "outcome": "helps"
   },
   {
    "shift": 2.25,
-   "focus_expected_return": 0.14557885184130576,
-   "net_benefit": 0.0006784374342707683,
-   "outcome": "neutral"
+   "focus_expected_return": 0.16247893946649686,
+   "net_benefit": 0.00254438916933565,
+   "outcome": "helps"
   },
   {
    "shift": 2.5,
-   "focus_expected_return": 0.14807885184130576,
-   "net_benefit": 0.0011784374342707548,
+   "focus_expected_return": 0.16497893946649686,
+   "net_benefit": 0.0030443891693356503,
    "outcome": "helps"
   },
   {
    "shift": 2.75,
-   "focus_expected_return": 0.15057885184130576,
-   "net_benefit": 0.0016784374342707553,
+   "focus_expected_return": 0.16747893946649686,
+   "net_benefit": 0.0035443891693356508,
    "outcome": "helps"
   },
   {
    "shift": 3.0,
-   "focus_expected_return": 0.15307885184130576,
-   "net_benefit": 0.0021784374342707557,
+   "focus_expected_return": 0.16997893946649686,
+   "net_benefit": 0.004044389169335651,
    "outcome": "helps"
   },
   {
    "shift": 3.25,
-   "focus_expected_return": 0.15557885184130577,
-   "net_benefit": 0.002678437434270756,
+   "focus_expected_return": 0.17247893946649687,
+   "net_benefit": 0.004544389169335652,
    "outcome": "helps"
   },
   {
    "shift": 3.5,
-   "focus_expected_return": 0.15807885184130577,
-   "net_benefit": 0.0031784374342707705,
+   "focus_expected_return": 0.17497893946649687,
+   "net_benefit": 0.005044389169335652,
    "outcome": "helps"
   },
   {
    "shift": 3.75,
-   "focus_expected_return": 0.16057885184130577,
-   "net_benefit": 0.003678437434270771,
+   "focus_expected_return": 0.17747893946649687,
+   "net_benefit": 0.0055443891693356525,
    "outcome": "helps"
   },
   {
    "shift": 4.0,
-   "focus_expected_return": 0.16307885184130577,
-   "net_benefit": 0.004178437434270771,
+   "focus_expected_return": 0.17997893946649687,
+   "net_benefit": 0.006044389169335653,
    "outcome": "helps"
   },
   {
    "shift": 4.25,
-   "focus_expected_return": 0.16557885184130577,
-   "net_benefit": 0.004678437434270772,
+   "focus_expected_return": 0.18247893946649688,
+   "net_benefit": 0.006544389169335653,
    "outcome": "helps"
   },
   {
    "shift": 4.5,
-   "focus_expected_return": 0.16807885184130578,
-   "net_benefit": 0.005178437434270772,
+   "focus_expected_return": 0.18497893946649685,
+   "net_benefit": 0.007044389169335654,
    "outcome": "helps"
   },
   {
    "shift": 4.75,
-   "focus_expected_return": 0.17057885184130578,
-   "net_benefit": 0.005678437434270773,
+   "focus_expected_return": 0.18747893946649685,
+   "net_benefit": 0.007544389169335654,
    "outcome": "helps"
   },
   {
    "shift": 5.0,
-   "focus_expected_return": 0.17307885184130578,
-   "net_benefit": 0.006178437434270773,
+   "focus_expected_return": 0.18997893946649685,
+   "net_benefit": 0.008044389169335656,
    "outcome": "helps"
   }
  ],
@@ -455,49 +455,49 @@
    "cost_bps": 0,
    "is_base": false,
    "one_off_cost": 0.0,
-   "net_benefit": -0.0036882292323959023,
+   "net_benefit": -0.0018222774973310277,
    "outcome": "hurts"
   },
   {
    "cost_bps": 5,
    "is_base": false,
    "one_off_cost": 0.00020000000000000004,
-   "net_benefit": -0.003754895899062569,
+   "net_benefit": -0.0018889441639976944,
    "outcome": "hurts"
   },
   {
    "cost_bps": 10,
    "is_base": true,
    "one_off_cost": 0.0004000000000000001,
-   "net_benefit": -0.0038215625657292357,
+   "net_benefit": -0.001955610830664361,
    "outcome": "hurts"
   },
   {
    "cost_bps": 25,
    "is_base": false,
    "one_off_cost": 0.0010000000000000002,
-   "net_benefit": -0.004021562565729235,
+   "net_benefit": -0.002155610830664361,
    "outcome": "hurts"
   },
   {
    "cost_bps": 50,
    "is_base": false,
    "one_off_cost": 0.0020000000000000005,
-   "net_benefit": -0.004354895899062569,
+   "net_benefit": -0.0024889441639976946,
    "outcome": "hurts"
   },
   {
    "cost_bps": 100,
    "is_base": false,
    "one_off_cost": 0.004000000000000001,
-   "net_benefit": -0.005021562565729236,
+   "net_benefit": -0.0031556108306643616,
    "outcome": "hurts"
   },
   {
    "cost_bps": 200,
    "is_base": false,
    "one_off_cost": 0.008000000000000002,
-   "net_benefit": -0.00635489589906257,
+   "net_benefit": -0.0044889441639976956,
    "outcome": "hurts"
   }
  ],
@@ -531,15 +531,15 @@
      "GLD": 0.049375,
      "AGG": 0.246875
     },
-    "base_net_benefit": -9.897094026362565e-05,
+    "base_net_benefit": -5.673353510404114e-06,
     "share_of_full_benefit": null,
     "turnover": 0.020000000000000004,
     "largest_weight": 0.395,
     "hit_rate": 0.0,
     "hurt_rate": 0.0,
-    "p25_net_benefit": -0.00012594414949231313,
-    "median_net_benefit": -1.4530798945141803e-05,
-    "worst_net_benefit": -0.00032512801979126964
+    "p25_net_benefit": -0.00010371515679981317,
+    "median_net_benefit": 5.286901600829897e-05,
+    "worst_net_benefit": -0.0003097290912296256
    },
    {
     "alpha": 0.1,
@@ -550,15 +550,15 @@
      "GLD": 0.04875,
      "AGG": 0.24375
     },
-    "base_net_benefit": -0.0002076373740033625,
+    "base_net_benefit": -2.1042200496877807e-05,
     "share_of_full_benefit": null,
     "turnover": 0.040000000000000036,
     "largest_weight": 0.39,
     "hit_rate": 0.0,
     "hurt_rate": 0.0,
-    "p25_net_benefit": -0.0002612102979598791,
-    "median_net_benefit": -3.643793942120513e-05,
-    "worst_net_benefit": -0.0006609910699194368
+    "p25_net_benefit": -0.00021286742651237023,
+    "median_net_benefit": 9.640883375722136e-05,
+    "worst_net_benefit": -0.0006234758351842106
    },
    {
     "alpha": 0.15,
@@ -569,15 +569,15 @@
      "GLD": 0.048125,
      "AGG": 0.240625
     },
-    "base_net_benefit": -0.0003259993012191689,
+    "base_net_benefit": -4.610654095943494e-05,
     "share_of_full_benefit": null,
     "turnover": 0.06000000000000001,
     "largest_weight": 0.385,
     "hit_rate": 0.03333333333333333,
-    "hurt_rate": 0.016666666666666666,
-    "p25_net_benefit": -0.0004022170354391288,
-    "median_net_benefit": -6.321281583825233e-05,
-    "worst_net_benefit": -0.0010075891503844876
+    "hurt_rate": 0.0,
+    "p25_net_benefit": -0.0003262402318637725,
+    "median_net_benefit": 0.00013061945324674643,
+    "worst_net_benefit": -0.0009412402318637897
    },
    {
     "alpha": 0.2,
@@ -588,15 +588,15 @@
      "GLD": 0.0475,
      "AGG": 0.2375
     },
-    "base_net_benefit": -0.00045405672191106575,
+    "base_net_benefit": -8.086637489809635e-05,
     "share_of_full_benefit": null,
     "turnover": 0.08000000000000004,
     "largest_weight": 0.38,
-    "hit_rate": 0.06666666666666667,
-    "hurt_rate": 0.1,
-    "p25_net_benefit": -0.000549281253089497,
-    "median_net_benefit": -9.906215281746218e-05,
-    "worst_net_benefit": -0.0013649222611864218
+    "hit_rate": 0.13333333333333333,
+    "hurt_rate": 0.03333333333333333,
+    "p25_net_benefit": -0.00044441473299992976,
+    "median_net_benefit": 0.00015550087447690876,
+    "worst_net_benefit": -0.0012630222812683699
    },
    {
     "alpha": 0.25,
@@ -607,15 +607,15 @@
      "GLD": 0.046875,
      "AGG": 0.234375
     },
-    "base_net_benefit": -0.0005918096360790599,
+    "base_net_benefit": -0.0001253217023128412,
     "share_of_full_benefit": null,
     "turnover": 0.10000000000000002,
     "largest_weight": 0.375,
-    "hit_rate": 0.13333333333333333,
-    "hurt_rate": 0.2,
-    "p25_net_benefit": -0.0007079904023252527,
-    "median_net_benefit": -0.0001423006889798836,
-    "worst_net_benefit": -0.0017329904023252536
+    "hit_rate": 0.16666666666666666,
+    "hurt_rate": 0.13333333333333333,
+    "p25_net_benefit": -0.0005675598958724414,
+    "median_net_benefit": 0.00017105309744767374,
+    "worst_net_benefit": -0.0015888219833979094
    },
    {
     "alpha": 0.3,
@@ -626,15 +626,15 @@
      "GLD": 0.04625,
      "AGG": 0.23125
     },
-    "base_net_benefit": -0.0007392580437231236,
+    "base_net_benefit": -0.0001794725232036556,
     "share_of_full_benefit": null,
     "turnover": 0.12000000000000002,
     "largest_weight": 0.37,
-    "hit_rate": 0.13333333333333333,
-    "hurt_rate": 0.23333333333333334,
-    "p25_net_benefit": -0.0008817935738009624,
-    "median_net_benefit": -0.00019292842432553048,
-    "worst_net_benefit": -0.0021117935738009692
+    "hit_rate": 0.23333333333333334,
+    "hurt_rate": 0.13333333333333333,
+    "p25_net_benefit": -0.0006955216505939944,
+    "median_net_benefit": 0.0001772761221590622,
+    "worst_net_benefit": -0.0019186393382524568
    },
    {
     "alpha": 0.35,
@@ -645,15 +645,15 @@
      "GLD": 0.045625,
      "AGG": 0.228125
     },
-    "base_net_benefit": -0.0008964019448432846,
+    "base_net_benefit": -0.00024331883757058127,
     "share_of_full_benefit": null,
     "turnover": 0.14000000000000007,
     "largest_weight": 0.365,
-    "hit_rate": 0.16666666666666666,
-    "hurt_rate": 0.2833333333333333,
-    "p25_net_benefit": -0.0010663317756135558,
-    "median_net_benefit": -0.0002509453588544168,
-    "worst_net_benefit": -0.002501331775613568
+    "hit_rate": 0.2833333333333333,
+    "hurt_rate": 0.16666666666666666,
+    "p25_net_benefit": -0.0008282999971645596,
+    "median_net_benefit": 0.00017416994861106706,
+    "worst_net_benefit": -0.0022524743458319776
    },
    {
     "alpha": 0.4,
@@ -664,15 +664,15 @@
      "GLD": 0.045,
      "AGG": 0.225
     },
-    "base_net_benefit": -0.0010632413394395291,
+    "base_net_benefit": -0.00031686064541359033,
     "share_of_full_benefit": null,
     "turnover": 0.16000000000000006,
     "largest_weight": 0.36,
-    "hit_rate": 0.2,
-    "hurt_rate": 0.3333333333333333,
-    "p25_net_benefit": -0.0012616050077630604,
-    "median_net_benefit": -0.0003163514925665319,
-    "worst_net_benefit": -0.002901605007763051
+    "hit_rate": 0.3,
+    "hurt_rate": 0.23333333333333334,
+    "p25_net_benefit": -0.0009658949355841401,
+    "median_net_benefit": 0.00016173457680369546,
+    "worst_net_benefit": -0.002590327006136479
    },
    {
     "alpha": 0.45,
@@ -683,15 +683,15 @@
      "GLD": 0.044375,
      "AGG": 0.221875
     },
-    "base_net_benefit": -0.001239776227511857,
+    "base_net_benefit": -0.000400097946732669,
     "share_of_full_benefit": null,
     "turnover": 0.1800000000000001,
     "largest_weight": 0.355,
-    "hit_rate": 0.23333333333333334,
-    "hurt_rate": 0.36666666666666664,
-    "p25_net_benefit": -0.0014676132702494626,
-    "median_net_benefit": -0.0003891468254618553,
-    "worst_net_benefit": -0.0033126132702494585
+    "hit_rate": 0.3,
+    "hurt_rate": 0.3,
+    "p25_net_benefit": -0.0011083064658527519,
+    "median_net_benefit": 0.00013997000673694027,
+    "worst_net_benefit": -0.0029321973191659668
    },
    {
     "alpha": 0.5,
@@ -702,15 +702,15 @@
      "GLD": 0.04375,
      "AGG": 0.21875
     },
-    "base_net_benefit": -0.0014260066090602823,
+    "base_net_benefit": -0.0004930307415278589,
     "share_of_full_benefit": null,
     "turnover": 0.2000000000000001,
     "largest_weight": 0.35,
-    "hit_rate": 0.23333333333333334,
-    "hurt_rate": 0.36666666666666664,
-    "p25_net_benefit": -0.0016843565630727344,
-    "median_net_benefit": -0.00046933135754041104,
-    "worst_net_benefit": -0.0037343565630727224
+    "hit_rate": 0.3,
+    "hurt_rate": 0.3,
+    "p25_net_benefit": -0.0012555345879703772,
+    "median_net_benefit": 0.00010887623841079473,
+    "worst_net_benefit": -0.0032780852849204354
    },
    {
     "alpha": 0.55,
@@ -721,15 +721,15 @@
      "GLD": 0.043125,
      "AGG": 0.215625
     },
-    "base_net_benefit": -0.0016219324840847842,
+    "base_net_benefit": -0.0005956590297991252,
     "share_of_full_benefit": null,
     "turnover": 0.22000000000000008,
     "largest_weight": 0.345,
-    "hit_rate": 0.23333333333333334,
-    "hurt_rate": 0.36666666666666664,
-    "p25_net_benefit": -0.00191183488623289,
-    "median_net_benefit": -0.0005569050888021957,
-    "worst_net_benefit": -0.0041668348862328695
+    "hit_rate": 0.31666666666666665,
+    "hurt_rate": 0.3,
+    "p25_net_benefit": -0.0014075793019370042,
+    "median_net_benefit": 6.845327182525179e-05,
+    "worst_net_benefit": -0.003627990903399905
    },
    {
     "alpha": 0.6,
@@ -740,15 +740,15 @@
      "GLD": 0.0425,
      "AGG": 0.2125
     },
-    "base_net_benefit": -0.0018275538525853762,
+    "base_net_benefit": -0.0007079828115464681,
     "share_of_full_benefit": null,
     "turnover": 0.24,
     "largest_weight": 0.34,
-    "hit_rate": 0.23333333333333334,
-    "hurt_rate": 0.45,
-    "p25_net_benefit": -0.0021500482397299155,
-    "median_net_benefit": -0.000651868019247192,
-    "worst_net_benefit": -0.004610048239729929
+    "hit_rate": 0.31666666666666665,
+    "hurt_rate": 0.31666666666666665,
+    "p25_net_benefit": -0.0015644406077526588,
+    "median_net_benefit": 1.8701106980360086e-05,
+    "worst_net_benefit": -0.003981914174604362
    },
    {
     "alpha": 0.65,
@@ -759,15 +759,15 @@
      "GLD": 0.041874999999999996,
      "AGG": 0.209375
     },
-    "base_net_benefit": -0.002042870714562059,
+    "base_net_benefit": -0.0008300020867698875,
     "share_of_full_benefit": null,
     "turnover": 0.2600000000000001,
     "largest_weight": 0.33499999999999996,
-    "hit_rate": 0.23333333333333334,
-    "hurt_rate": 0.4666666666666667,
-    "p25_net_benefit": -0.002392601704929343,
-    "median_net_benefit": -0.0007542201488754312,
-    "worst_net_benefit": -0.005063996623563871
+    "hit_rate": 0.3333333333333333,
+    "hurt_rate": 0.3333333333333333,
+    "p25_net_benefit": -0.001726118505417336,
+    "median_net_benefit": -4.038025612394297e-05,
+    "worst_net_benefit": -0.004339855098533778
    },
    {
     "alpha": 0.7,
@@ -778,15 +778,15 @@
      "GLD": 0.04125,
      "AGG": 0.20625
     },
-    "base_net_benefit": -0.0022678830700148317,
+    "base_net_benefit": -0.0009617168554694111,
     "share_of_full_benefit": null,
     "turnover": 0.27999999999999997,
     "largest_weight": 0.33999999999999997,
-    "hit_rate": 0.23333333333333334,
-    "hurt_rate": 0.4666666666666667,
-    "p25_net_benefit": -0.00264343288630721,
-    "median_net_benefit": -0.0008639614776868782,
-    "worst_net_benefit": -0.005528680037734697
+    "hit_rate": 0.35,
+    "hurt_rate": 0.35,
+    "p25_net_benefit": -0.001892612994931037,
+    "median_net_benefit": -0.00010879081748761553,
+    "worst_net_benefit": -0.0047018136751881875
    },
    {
     "alpha": 0.75,
@@ -797,15 +797,15 @@
      "GLD": 0.040625,
      "AGG": 0.203125
     },
-    "base_net_benefit": -0.00250259091894366,
+    "base_net_benefit": -0.0011031271176450183,
     "share_of_full_benefit": null,
     "turnover": 0.30000000000000004,
     "largest_weight": 0.35000000000000003,
-    "hit_rate": 0.25,
-    "hurt_rate": 0.5,
-    "p25_net_benefit": -0.0029032173370204255,
-    "median_net_benefit": -0.0009810920056815544,
-    "worst_net_benefit": -0.006004098482242406
+    "hit_rate": 0.36666666666666664,
+    "hurt_rate": 0.36666666666666664,
+    "p25_net_benefit": -0.002063924076293773,
+    "median_net_benefit": -0.00018653057711067166,
+    "worst_net_benefit": -0.0050677899045675845
    },
    {
     "alpha": 0.8,
@@ -816,15 +816,15 @@
      "GLD": 0.04,
      "AGG": 0.2
     },
-    "base_net_benefit": -0.002746994261348614,
+    "base_net_benefit": -0.0012542328732967228,
     "share_of_full_benefit": null,
     "turnover": 0.32000000000000006,
     "largest_weight": 0.36000000000000004,
-    "hit_rate": 0.25,
-    "hurt_rate": 0.5166666666666667,
-    "p25_net_benefit": -0.003153981461698142,
-    "median_net_benefit": -0.00110561173285947,
-    "worst_net_benefit": -0.006490251957087014
+    "hit_rate": 0.36666666666666664,
+    "hurt_rate": 0.38333333333333336,
+    "p25_net_benefit": -0.002238539774283136,
+    "median_net_benefit": -0.0002735995349930974,
+    "worst_net_benefit": -0.00543778378667197
    },
    {
     "alpha": 0.85,
@@ -835,15 +835,15 @@
      "GLD": 0.039375,
      "AGG": 0.196875
     },
-    "base_net_benefit": -0.0030010930972296374,
+    "base_net_benefit": -0.0014150341224244828,
     "share_of_full_benefit": null,
     "turnover": 0.33999999999999997,
     "largest_weight": 0.37,
-    "hit_rate": 0.25,
-    "hurt_rate": 0.5333333333333333,
-    "p25_net_benefit": -0.003411897624152076,
-    "median_net_benefit": -0.0012375206592205937,
-    "worst_net_benefit": -0.006987140462268518
+    "hit_rate": 0.36666666666666664,
+    "hurt_rate": 0.4,
+    "p25_net_benefit": -0.0024148622191896285,
+    "median_net_benefit": -0.00036999769113492745,
+    "worst_net_benefit": -0.005811795321501334
    },
    {
     "alpha": 0.9,
@@ -854,15 +854,15 @@
      "GLD": 0.03875,
      "AGG": 0.19375
     },
-    "base_net_benefit": -0.003264887426586751,
+    "base_net_benefit": -0.0015855308650283748,
     "share_of_full_benefit": null,
     "turnover": 0.36,
     "largest_weight": 0.38,
-    "hit_rate": 0.25,
-    "hurt_rate": 0.5333333333333333,
-    "p25_net_benefit": -0.0036743664332473417,
-    "median_net_benefit": -0.0013768187847649532,
-    "worst_net_benefit": -0.00749476399778692
+    "hit_rate": 0.38333333333333336,
+    "hurt_rate": 0.4,
+    "p25_net_benefit": -0.002595468629862455,
+    "median_net_benefit": -0.00047572504553614097,
+    "worst_net_benefit": -0.006189824509055679
    },
    {
     "alpha": 0.95,
@@ -873,15 +873,15 @@
      "GLD": 0.038125,
      "AGG": 0.190625
     },
-    "base_net_benefit": -0.0035383772494199553,
+    "base_net_benefit": -0.0017657231011083297,
     "share_of_full_benefit": null,
     "turnover": 0.38000000000000006,
     "largest_weight": 0.39,
-    "hit_rate": 0.26666666666666666,
-    "hurt_rate": 0.5333333333333333,
-    "p25_net_benefit": -0.003935096117526283,
-    "median_net_benefit": -0.0015235061094925452,
-    "worst_net_benefit": -0.008013122563642191
+    "hit_rate": 0.38333333333333336,
+    "hurt_rate": 0.4,
+    "p25_net_benefit": -0.0027803590063016173,
+    "median_net_benefit": -0.0005851251895876335,
+    "worst_net_benefit": -0.006571871349335018
    },
    {
     "alpha": 1.0,
@@ -892,15 +892,15 @@
      "GLD": 0.0375,
      "AGG": 0.1875
     },
-    "base_net_benefit": -0.0038215625657292357,
+    "base_net_benefit": -0.001955610830664361,
     "share_of_full_benefit": null,
     "turnover": 0.4000000000000001,
     "largest_weight": 0.4,
-    "hit_rate": 0.26666666666666666,
-    "hurt_rate": 0.5333333333333333,
-    "p25_net_benefit": -0.004201783508727877,
-    "median_net_benefit": -0.0016775826334033523,
-    "worst_net_benefit": -0.008542216159834347
+    "hit_rate": 0.36666666666666664,
+    "hurt_rate": 0.43333333333333335,
+    "p25_net_benefit": -0.0029695333485071,
+    "median_net_benefit": -0.0006896846675068873,
+    "worst_net_benefit": -0.006957935842339351
    }
   ],
   "recommended_alpha": 0.0,
@@ -910,8 +910,8 @@
  "verdict": {
   "code": "HURTS",
   "headline": "Not supported: under your own assumptions the change is worse than doing nothing.",
-  "hit_rate": 0.26666666666666666,
-  "hurt_rate": 0.5333333333333333
+  "hit_rate": 0.36666666666666664,
+  "hurt_rate": 0.43333333333333335
  },
  "action": {
   "kind": "keep_current",
@@ -944,85 +944,85 @@
   }
  },
  "explanation": {
-  "summary": "Not supported: under your own assumptions the change is worse than doing nothing. Its break-even: XLK needs an average return of at least 14.2% a year (the model currently assumes 12.3%). Keeping your current allocation avoids trading costs and is the more defensible choice under these tests. (Base window: last 5 years; expected returns: a 50% / 50% blend of historical returns and long-run assumptions.)",
+  "summary": "Not supported: under your own assumptions the change is worse than doing nothing. Its break-even: XLK needs an average return of at least 15.0% a year (the model currently assumes 14.0%). Keeping your current allocation avoids trading costs and is the more defensible choice under these tests. (Base window: last 5 years; expected returns: a 50% / 50% blend of historical returns and long-run assumptions.)",
   "findings": [
    {
     "id": "base_case",
     "title": "Compared with doing nothing",
-    "text": "Moving XLK (US Technology Sector) from 20% to 40% changes expected return by +1.05% a year and volatility by +3.00%. After the risk penalty and 0.013% a year of trading costs, the net effect is -0.38% a year: worse than doing nothing.",
+    "text": "Moving XLK (US Technology Sector) from 20% to 40% changes expected return by +1.23% a year and volatility by +3.00%. After the risk penalty and 0.013% a year of trading costs, the net effect is -0.20% a year: worse than doing nothing.",
     "evidence": {
-     "delta_expected_return": 0.010477795196305262,
+     "delta_expected_return": 0.012343746931370136,
      "delta_volatility": 0.029979449883032888,
      "delta_risk_penalty": -0.014166024428701168,
      "cost_drag": 0.00013333333333333337,
-     "net_benefit": -0.0038215625657292357,
+     "net_benefit": -0.001955610830664361,
      "outcome": "hurts"
     }
    },
    {
     "id": "what_needs_to_be_true",
     "title": "What needs to be true for the change to help",
-    "text": "For the change to come out ahead of doing nothing at all, XLK needs an average return of at least 14.2% a year (the model currently assumes 12.3%); your risk aversion needs to be below 2.2 (you set 3). Even with zero trading costs it doesn't come out ahead, so costs aren't what's holding it back. Each condition holds the other assumptions at your base case.",
+    "text": "For the change to come out ahead of doing nothing at all, XLK needs an average return of at least 15.0% a year (the model currently assumes 14.0%); your risk aversion needs to be below 2.6 (you set 3). Even with zero trading costs it doesn't come out ahead, so costs aren't what's holding it back. Each condition holds the other assumptions at your base case.",
     "evidence": {
      "focus": "XLK",
      "focus_weight_change": 0.2,
      "return_breakeven": {
-      "required_focus_return": 0.14218666466995195,
-      "required_focus_return_to_help": 0.14718666466995195,
-      "assumed_focus_return": 0.12307885184130576,
-      "shift_to_breakeven": 0.019107812828646178,
-      "shift_to_help": 0.02410781282864618,
+      "required_focus_return": 0.14975699361981867,
+      "required_focus_return_to_help": 0.15475699361981868,
+      "assumed_focus_return": 0.13997893946649687,
+      "shift_to_breakeven": 0.009778054153321804,
+      "shift_to_help": 0.014778054153321805,
       "direction": "above"
      },
      "cost_breakeven_bps": null,
      "risk_aversion_breakeven": {
-      "value": 2.19069123769407,
+      "value": 2.5858518724486625,
       "helps_when": "below",
       "status": "threshold"
      },
      "min_horizon_years": null,
-     "gross_benefit": -0.0036882292323959023
+     "gross_benefit": -0.0018222774973310277
     }
    },
    {
     "id": "windows",
     "title": "Does it depend on the historical period?",
-    "text": "Re-estimating on 6 different slices of history, the change helps in 1; hurts in 3; and makes little difference in 2. It looks good using last 10 years, but not using last 3 years; last 5 years; and 2007-2015 (crisis and recovery era), so the answer depends on which past you trust.",
+    "text": "Re-estimating on 6 different slices of history, the change helps in 2; hurts in 3; and makes little difference in 1. It looks good using last 10 years and everything except the last 3 years, but not using last 3 years; last 5 years; and 2007-2015 (crisis and recovery era), so the answer depends on which past you trust.",
     "evidence": [
      {
       "id": "recent_3y",
       "label": "Last 3 years",
-      "net_benefit": -0.00440888282650101,
+      "net_benefit": -0.0024214334926744444,
       "outcome": "hurts"
      },
      {
       "id": "recent_5y",
       "label": "Last 5 years",
-      "net_benefit": -0.0038215625657292357,
+      "net_benefit": -0.001955610830664361,
       "outcome": "hurts"
      },
      {
       "id": "recent_10y",
       "label": "Last 10 years",
-      "net_benefit": 0.0016561770427045422,
+      "net_benefit": 0.003124432127774384,
       "outcome": "helps"
      },
      {
       "id": "full",
       "label": "Full history (since 2007, includes 2008 crisis)",
-      "net_benefit": -0.00016845017539454055,
+      "net_benefit": 0.0005865272802884824,
       "outcome": "neutral"
      },
      {
       "id": "ex_recent_3y",
       "label": "Everything except the last 3 years",
-      "net_benefit": 0.0005997306322558646,
-      "outcome": "neutral"
+      "net_benefit": 0.001129007466322953,
+      "outcome": "helps"
      },
      {
       "id": "early_2007_2015",
       "label": "2007-2015 (crisis and recovery era)",
-      "net_benefit": -0.002842025579727029,
+      "net_benefit": -0.0028246025090060004,
       "outcome": "hurts"
      }
     ]
@@ -1030,11 +1030,11 @@
    {
     "id": "robustness",
     "title": "How often does it survive?",
-    "text": "Across 60 tested combinations of historical window, XLK return (\u00b12 points around your assumption) and trading cost, the full change helps in 27%, hurts in 53% and makes no real difference in 20%. Differences under 0.10% a year count as no real difference.",
+    "text": "Across 60 tested combinations of historical window, XLK return (\u00b12 points around your assumption) and trading cost, the full change helps in 37%, hurts in 43% and makes no real difference in 20%. Differences under 0.10% a year count as no real difference.",
     "evidence": {
-     "hit_rate": 0.26666666666666666,
-     "hurt_rate": 0.5333333333333333,
-     "neutral_rate": 0.20000000000000007,
+     "hit_rate": 0.36666666666666664,
+     "hurt_rate": 0.43333333333333335,
+     "neutral_rate": 0.19999999999999996,
      "scenario_count": 60
     }
    },
@@ -1060,10 +1060,10 @@
   ]
  },
  "reproducibility": {
-  "report_id": "6b25ed5792f37688",
+  "report_id": "bd52802fa3c5e2d9",
   "engine_version": "0.1.0",
   "engine_source": "standin",
-  "generated_at": "2026-11-28T22:21:37+00:00",
+  "generated_at": "2026-12-03T19:13:22+00:00",
   "inputs": {
    "current_weights": {
     "SPY": 0.4,
@@ -1093,7 +1093,7 @@
   },
   "data": {
    "prices_sha256": "21995c74e425f31bc73a064ce652230c802862d3b1a11a9ea9c56e0f3525215a",
-   "universe_sha256": "7460f1ac2afa3f3966e3ef616bdd95204a7b3c0700caf1ac6b1478c3205c52f5",
+   "universe_sha256": "7c4a6137d3594a490424d173abbd4edc70265ac6b834615e067422605d3e31ca",
    "first_date": "2007-07-27",
    "last_date": "2026-11-27",
    "trading_days": 4866,
@@ -1111,7 +1111,7 @@
     "SHY"
    ],
    "source": "Yahoo Finance daily adjusted closes via yfinance (backend/scripts/fetch_prices.py)",
-   "assumption_source": "PLACEHOLDER v0: team-chosen, not yet sourced"
+   "assumption_source": "J.P. Morgan Asset Management, 2026 Long-Term Capital Market Assumptions, 30th edition, published 2025-10-20; estimates 2025-09-30; USD matrix pp. 82-83 and gold p. 60. https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/institutional/insights/portfolio-insights/ltcma-full-report.pdf?countryCode=us&languageCode=en&roleCode=institutional#page=82"
   },
   "model": {
    "objective": "U(w) = w.mu - (gamma/2) * w' Sigma w  (mean-variance certainty equivalent, annual)",

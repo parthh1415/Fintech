@@ -4,70 +4,70 @@
    "ticker": "SPY",
    "name": "US Large Cap (S&P 500)",
    "group": "US Equity",
-   "expected_return": 6.5
+   "expected_return": 6.7
   },
   {
    "ticker": "XLK",
    "name": "US Technology Sector",
    "group": "Technology",
-   "expected_return": 7.0
+   "expected_return": 6.7
   },
   {
    "ticker": "IWM",
    "name": "US Small Cap (Russell 2000)",
    "group": "US Equity",
-   "expected_return": 7.0
+   "expected_return": 6.9
   },
   {
    "ticker": "XLV",
    "name": "US Health Care Sector",
    "group": "Defensive Equity",
-   "expected_return": 6.5
+   "expected_return": 6.7
   },
   {
    "ticker": "VEA",
    "name": "International Developed Equity",
    "group": "Intl Equity",
-   "expected_return": 7.0
+   "expected_return": 7.5
   },
   {
    "ticker": "VWO",
    "name": "Emerging Markets Equity",
    "group": "Intl Equity",
-   "expected_return": 7.5
+   "expected_return": 7.8
   },
   {
    "ticker": "VNQ",
    "name": "US Real Estate (REITs)",
    "group": "Real Assets",
-   "expected_return": 6.5
+   "expected_return": 8.8
   },
   {
    "ticker": "GLD",
    "name": "Gold",
    "group": "Real Assets",
-   "expected_return": 3.5
+   "expected_return": 5.5
   },
   {
    "ticker": "AGG",
    "name": "US Aggregate Bonds",
    "group": "Bonds",
-   "expected_return": 4.5
+   "expected_return": 4.8
   },
   {
    "ticker": "TLT",
    "name": "Long-Term US Treasuries",
    "group": "Bonds",
-   "expected_return": 4.5
+   "expected_return": 4.9
   },
   {
    "ticker": "SHY",
    "name": "Short-Term US Treasuries (cash-like)",
    "group": "Cash",
-   "expected_return": 3.8
+   "expected_return": 4.0
   }
  ],
- "assumption_note": "Expected returns below are PLACEHOLDERS chosen by the team, not forecasts and not yet sourced. Annual nominal %. Sunny replaces them with a cited published capital-market-assumptions source (PLAN.md section 5) and updates assumption_source. Set return_type to 'geometric' if the source quotes compound (geometric) returns; the engine then converts with mu_arith = mu_geo + variance/2 per window.",
+ "assumption_note": "Annual nominal USD compound return assumptions, 10-15-year horizon, mapped from J.P. Morgan 2026 LTCMAs. Asset-class proxies, not ETF forecasts; XLK/XLV use broad US large cap, VEA uses EAFE, SHY uses short government/credit (credit mismatch). See docs/RETURN_ASSUMPTIONS.md for every mapping and limitation. Engine approximates arithmetic return as geometric return plus half the per-window annual variance; no historical prices were refreshed.",
  "windows": [
   {
    "id": "recent_3y",
@@ -205,7 +205,7 @@
  },
  "data": {
   "prices_sha256": "21995c74e425f31bc73a064ce652230c802862d3b1a11a9ea9c56e0f3525215a",
-  "universe_sha256": "7460f1ac2afa3f3966e3ef616bdd95204a7b3c0700caf1ac6b1478c3205c52f5",
+  "universe_sha256": "7c4a6137d3594a490424d173abbd4edc70265ac6b834615e067422605d3e31ca",
   "first_date": "2007-07-27",
   "last_date": "2026-11-27",
   "trading_days": 4866,
@@ -223,7 +223,7 @@
    "SHY"
   ],
   "source": "Yahoo Finance daily adjusted closes via yfinance (backend/scripts/fetch_prices.py)",
-  "assumption_source": "PLACEHOLDER v0: team-chosen, not yet sourced"
+  "assumption_source": "J.P. Morgan Asset Management, 2026 Long-Term Capital Market Assumptions, 30th edition, published 2025-10-20; estimates 2025-09-30; USD matrix pp. 82-83 and gold p. 60. https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/institutional/insights/portfolio-insights/ltcma-full-report.pdf?countryCode=us&languageCode=en&roleCode=institutional#page=82"
  },
  "demo": {
   "current": {

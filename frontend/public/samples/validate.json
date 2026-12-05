@@ -1,0 +1,340 @@
+{
+ "period": {
+  "start": "2010-07-27",
+  "end": "2026-11-27"
+ },
+ "rebalances": 17,
+ "audit_active_from": "2018-07-27",
+ "strategies": {
+  "do_nothing": {
+   "cagr": 0.1346859195950032,
+   "volatility": 0.16085371700501347,
+   "return_per_risk": 0.8373192867579512,
+   "max_drawdown": -0.28669807011179493,
+   "total_turnover": 0.0,
+   "total_cost": 0.0,
+   "trades": 0,
+   "allocation_instability": 0.0,
+   "final_value": 7.856221814277171,
+   "curve": [
+    {
+     "date": "2010-07-27",
+     "value": 1.0
+    },
+    {
+     "date": "2010-07-31",
+     "value": 0.9927441221242931
+    },
+    {
+     "date": "2010-08-31",
+     "value": 0.9664414430334153
+    },
+    {
+     "date": "2010-09-30",
+     "value": 1.0337261133710995
+    },
+    {
+     "date": "2010-10-31",
+     "value": 1.0681129816184793
+    },
+    {
+     "date": "2010-11-30",
+     "value": 1.0582108741222795
+    },
+    {
+     "_note": "trimmed in the sample; the live API returns every month"
+    }
+   ]
+  },
+  "follow": {
+   "cagr": 0.13586828956117558,
+   "volatility": 0.1730401639366322,
+   "return_per_risk": 0.7851835462368778,
+   "max_drawdown": -0.3211671244151223,
+   "total_turnover": 12.642609178139374,
+   "total_cost": 0.012642609178139374,
+   "trades": 17,
+   "allocation_instability": 0.7023378834064251,
+   "final_value": 7.990840957090328,
+   "curve": [
+    {
+     "date": "2010-07-27",
+     "value": 1.0
+    },
+    {
+     "date": "2010-07-31",
+     "value": 1.0002157562431733
+    },
+    {
+     "date": "2010-08-31",
+     "value": 1.0593544999553544
+    },
+    {
+     "date": "2010-09-30",
+     "value": 1.0850504159446002
+    },
+    {
+     "date": "2010-10-31",
+     "value": 1.0991738827007531
+    },
+    {
+     "date": "2010-11-30",
+     "value": 1.1065770318151256
+    },
+    {
+     "_note": "trimmed in the sample; the live API returns every month"
+    }
+   ]
+  },
+  "audited": {
+   "cagr": 0.12094547407088152,
+   "volatility": 0.1687469179684141,
+   "return_per_risk": 0.7167270106439514,
+   "max_drawdown": -0.33229994040951394,
+   "total_turnover": 1.769799969666744,
+   "total_cost": 0.0017697999696667439,
+   "trades": 2,
+   "allocation_instability": 0.18029949964848443,
+   "final_value": 6.440152454693032,
+   "curve": [
+    {
+     "date": "2010-07-27",
+     "value": 1.0
+    },
+    {
+     "date": "2010-07-31",
+     "value": 0.9927441221242931
+    },
+    {
+     "date": "2010-08-31",
+     "value": 0.9664414430334153
+    },
+    {
+     "date": "2010-09-30",
+     "value": 1.0337261133710995
+    },
+    {
+     "date": "2010-10-31",
+     "value": 1.0681129816184793
+    },
+    {
+     "date": "2010-11-30",
+     "value": 1.0582108741222795
+    },
+    {
+     "_note": "trimmed in the sample; the live API returns every month"
+    }
+   ]
+  }
+ },
+ "decisions": [
+  {
+   "date": "2010-07-27",
+   "data_through": "2010-07-26",
+   "recommended": {
+    "VNQ": 0.09074715332480171,
+    "GLD": 0.6,
+    "TLT": 0.30925284667519826
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 1,
+   "audit_active": false
+  },
+  {
+   "date": "2011-07-27",
+   "data_through": "2011-07-26",
+   "recommended": {
+    "VNQ": 0.178255818940914,
+    "GLD": 0.5999999999999999,
+    "TLT": 0.2217441810590861
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 3,
+   "audit_active": false
+  },
+  {
+   "date": "2012-07-27",
+   "data_through": "2012-07-26",
+   "recommended": {
+    "VNQ": 0.5999999999999995,
+    "GLD": 0.009840458342662685,
+    "TLT": 0.3901595416573368
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 3,
+   "audit_active": false
+  },
+  {
+   "date": "2013-07-29",
+   "data_through": "2013-07-26",
+   "recommended": {
+    "SPY": 0.018397809258164085,
+    "IWM": 0.26651035131651285,
+    "XLV": 0.599999999999999,
+    "TLT": 0.11509183942532325
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 4,
+   "audit_active": false
+  },
+  {
+   "date": "2014-07-28",
+   "data_through": "2014-07-25",
+   "recommended": {
+    "XLK": 0.23301560599202759,
+    "XLV": 0.5999999999999998,
+    "TLT": 0.16698439400797205
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 4,
+   "audit_active": false
+  },
+  {
+   "date": "2015-07-27",
+   "data_through": "2015-07-24",
+   "recommended": {
+    "SPY": 0.16649501581512616,
+    "IWM": 0.23350498418487567,
+    "XLV": 0.599999999999998
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 4,
+   "audit_active": false
+  },
+  {
+   "date": "2016-07-27",
+   "data_through": "2016-07-26",
+   "recommended": {
+    "XLK": 0.4052880214394518,
+    "XLV": 0.2743962277469365,
+    "TLT": 0.320315750813611
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 5,
+   "audit_active": false
+  },
+  {
+   "date": "2017-07-27",
+   "data_through": "2017-07-26",
+   "recommended": {
+    "XLK": 0.5999999999999995,
+    "XLV": 0.27731622637482173,
+    "TLT": 0.1226837736251785
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 5,
+   "audit_active": false
+  },
+  {
+   "date": "2018-07-27",
+   "data_through": "2018-07-26",
+   "recommended": {
+    "SPY": 0.2885964169256634,
+    "XLK": 0.6000000000000001,
+    "IWM": 0.11140358307433587
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2019-07-29",
+   "data_through": "2019-07-26",
+   "recommended": {
+    "SPY": 0.39999999999999986,
+    "XLK": 0.5999999999999998
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2020-07-27",
+   "data_through": "2020-07-24",
+   "recommended": {
+    "XLK": 0.5814129407227631,
+    "TLT": 0.418587059277234
+   },
+   "audited_alpha": 1.0,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2021-07-27",
+   "data_through": "2021-07-26",
+   "recommended": {
+    "XLK": 0.5999999999999989,
+    "GLD": 0.17059449603053387,
+    "TLT": 0.22940550396946538
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2022-07-27",
+   "data_through": "2022-07-26",
+   "recommended": {
+    "XLK": 0.4343882203618096,
+    "XLV": 0.321492979573322,
+    "GLD": 0.24411880006486805
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2023-07-27",
+   "data_through": "2023-07-26",
+   "recommended": {
+    "SPY": 0.13327744336356306,
+    "XLK": 0.5999999999999996,
+    "XLV": 0.2667225566364375
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2024-07-29",
+   "data_through": "2024-07-26",
+   "recommended": {
+    "XLK": 0.4838891643638227,
+    "GLD": 0.5161108356361764
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2025-07-28",
+   "data_through": "2025-07-25",
+   "recommended": {
+    "XLK": 0.4000000000000009,
+    "GLD": 0.5999999999999984
+   },
+   "audited_alpha": 0.4,
+   "audit_windows": 6,
+   "audit_active": true
+  },
+  {
+   "date": "2026-07-27",
+   "data_through": "2026-07-24",
+   "recommended": {
+    "XLK": 0.4349040851183482,
+    "GLD": 0.5650959148816508
+   },
+   "audited_alpha": 0.0,
+   "audit_windows": 6,
+   "audit_active": true
+  }
+ ],
+ "recommender": "Long-only mean-variance optimiser on trailing 3-year historical returns, risk aversion 3, max 60% per fund, rebalanced every 12 months. A disclosed stand-in for an investing tool, not any real product.",
+ "notes": [
+  "Costs are charged on every trade at the assumed bps rate; taxes are not modelled.",
+  "Each decision only uses price data from before its rebalance date.",
+  "The audited step rule uses historical returns only in this test: the long-run assumptions were written in 2026, so using them for past decisions would leak the future.",
+  "The audited strategy only trades once all 6 distinct history windows exist (before that, most windows are the same years the recommender optimised on, so the check would be circular). Until then it holds its starting portfolio.",
+  "A stable strategy can still perform badly; read return, risk and drawdown together."
+ ]
+}

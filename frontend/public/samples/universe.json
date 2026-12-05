@@ -1,0 +1,242 @@
+{
+ "assets": [
+  {
+   "ticker": "SPY",
+   "name": "US Large Cap (S&P 500)",
+   "group": "US Equity",
+   "expected_return": 6.5
+  },
+  {
+   "ticker": "XLK",
+   "name": "US Technology Sector",
+   "group": "Technology",
+   "expected_return": 7.0
+  },
+  {
+   "ticker": "IWM",
+   "name": "US Small Cap (Russell 2000)",
+   "group": "US Equity",
+   "expected_return": 7.0
+  },
+  {
+   "ticker": "XLV",
+   "name": "US Health Care Sector",
+   "group": "Defensive Equity",
+   "expected_return": 6.5
+  },
+  {
+   "ticker": "VEA",
+   "name": "International Developed Equity",
+   "group": "Intl Equity",
+   "expected_return": 7.0
+  },
+  {
+   "ticker": "VWO",
+   "name": "Emerging Markets Equity",
+   "group": "Intl Equity",
+   "expected_return": 7.5
+  },
+  {
+   "ticker": "VNQ",
+   "name": "US Real Estate (REITs)",
+   "group": "Real Assets",
+   "expected_return": 6.5
+  },
+  {
+   "ticker": "GLD",
+   "name": "Gold",
+   "group": "Real Assets",
+   "expected_return": 3.5
+  },
+  {
+   "ticker": "AGG",
+   "name": "US Aggregate Bonds",
+   "group": "Bonds",
+   "expected_return": 4.5
+  },
+  {
+   "ticker": "TLT",
+   "name": "Long-Term US Treasuries",
+   "group": "Bonds",
+   "expected_return": 4.5
+  },
+  {
+   "ticker": "SHY",
+   "name": "Short-Term US Treasuries (cash-like)",
+   "group": "Cash",
+   "expected_return": 3.8
+  }
+ ],
+ "assumption_note": "Expected returns below are PLACEHOLDERS chosen by the team, not forecasts and not yet sourced. Annual nominal %. Sunny replaces them with a cited published capital-market-assumptions source (PLAN.md section 5) and updates assumption_source. Set return_type to 'geometric' if the source quotes compound (geometric) returns; the engine then converts with mu_arith = mu_geo + variance/2 per window.",
+ "windows": [
+  {
+   "id": "recent_3y",
+   "label": "Last 3 years",
+   "start": "2023-11-27",
+   "end": "2026-11-27"
+  },
+  {
+   "id": "recent_5y",
+   "label": "Last 5 years",
+   "start": "2021-11-27",
+   "end": "2026-11-27"
+  },
+  {
+   "id": "recent_10y",
+   "label": "Last 10 years",
+   "start": "2016-11-27",
+   "end": "2026-11-27"
+  },
+  {
+   "id": "full",
+   "label": "Full history (since 2007, includes 2008 crisis)",
+   "start": "2007-07-27",
+   "end": "2026-11-27"
+  },
+  {
+   "id": "ex_recent_3y",
+   "label": "Everything except the last 3 years",
+   "start": "2007-07-27",
+   "end": "2023-11-27"
+  },
+  {
+   "id": "early_2007_2015",
+   "label": "2007-2015 (crisis and recovery era)",
+   "start": "2007-07-27",
+   "end": "2015-12-31"
+  }
+ ],
+ "defaults": {
+  "mu_mode": "blend",
+  "blend_weight": 0.5,
+  "window": "recent_5y",
+  "risk_aversion": 3.0,
+  "cost_bps": 10.0,
+  "horizon_years": 3.0,
+  "return_shift": 0.0,
+  "neutral_band": 0.1
+ },
+ "map_axes": {
+  "return_shift": {
+   "label": "Focus asset return shift (pp)",
+   "default": [
+    -5.0,
+    -4.5,
+    -4.0,
+    -3.5,
+    -3.0,
+    -2.5,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0
+   ]
+  },
+  "cost_bps": {
+   "label": "Trading cost (bps)",
+   "default": [
+    0,
+    10,
+    25,
+    50,
+    75,
+    100,
+    150,
+    200
+   ]
+  },
+  "risk_aversion": {
+   "label": "Risk aversion (gamma)",
+   "default": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10
+   ]
+  },
+  "horizon_years": {
+   "label": "Holding horizon (years)",
+   "default": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  "blend_weight": {
+   "label": "Weight on history vs long-run assumptions",
+   "default": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+   ]
+  },
+  "window": {
+   "label": "Estimation window",
+   "default": [
+    "recent_3y",
+    "recent_5y",
+    "recent_10y",
+    "full",
+    "ex_recent_3y",
+    "early_2007_2015"
+   ]
+  }
+ },
+ "data": {
+  "prices_sha256": "21995c74e425f31bc73a064ce652230c802862d3b1a11a9ea9c56e0f3525215a",
+  "universe_sha256": "7460f1ac2afa3f3966e3ef616bdd95204a7b3c0700caf1ac6b1478c3205c52f5",
+  "first_date": "2007-07-27",
+  "last_date": "2026-11-27",
+  "trading_days": 4866,
+  "tickers": [
+   "SPY",
+   "XLK",
+   "IWM",
+   "XLV",
+   "VEA",
+   "VWO",
+   "VNQ",
+   "GLD",
+   "AGG",
+   "TLT",
+   "SHY"
+  ],
+  "source": "Yahoo Finance daily adjusted closes via yfinance (backend/scripts/fetch_prices.py)",
+  "assumption_source": "PLACEHOLDER v0: team-chosen, not yet sourced"
+ },
+ "demo": {
+  "current": {
+   "SPY": 8000,
+   "XLK": 4000,
+   "VEA": 2000,
+   "AGG": 5000,
+   "GLD": 1000
+  },
+  "change": {
+   "ticker": "XLK",
+   "target_weight": 40
+  },
+  "story": "An investing tool suggested increasing my technology allocation from 20% to 40%."
+ }
+}

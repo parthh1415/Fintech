@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CartesianGrid,
   Line,
@@ -12,7 +12,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { postMap, postValidate, postReportMd } from "@/lib/api";
+import { USE_SAMPLES, postMap, postValidate, postReportMd } from "@/lib/api";
 import type {
   Assumptions,
   AuditResponse,
@@ -51,8 +51,15 @@ const axes: { value: MapAxis; label: string }[] = [
   { value: "window", label: "Estimation window" },
 ];
 
+const strategyKeys = ["follow", "audited", "do_nothing"] as const;
+const historyMetrics = [
+  ["cagr", "CAGR"], ["volatility", "Volatility"], ["max_drawdown", "Maximum drawdown"],
+  ["total_turnover", "Turnover"], ["total_cost", "Total cost"], ["trades", "Number of trades"],
+  ["allocation_instability", "Allocation instability"],
+] as const;
+
 const card =
-  "rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5";
+  "research-card rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5";
 
 const muted = "text-xs leading-5 text-[var(--muted)]";
 
@@ -92,6 +99,20 @@ function Empty({ children }: { children: React.ReactNode }) {
   );
 }
 
+function axisIndices(values: (string | number)[], base: string | number | undefined, expanded: boolean) {
+  const all = values.map((_, index) => index);
+  if (expanded || values.length <= 7) return all;
+  const last = values.length - 1;
+  const indices = Array.from({ length: 7 }, (_, i) => Math.round(i * last / 6));
+  const baseIndex = base === undefined ? -1 : values.indexOf(base);
+  if (baseIndex >= 0 && !indices.includes(baseIndex)) {
+    const interior = indices.slice(1, -1);
+    const nearest = interior.reduce((a, b) => Math.abs(a - baseIndex) <= Math.abs(b - baseIndex) ? a : b);
+    indices[indices.indexOf(nearest)] = baseIndex;
+  }
+  return indices.sort((a, b) => a - b);
+}
+
 function formatAxis(value: number | string) {
   return typeof value === "number"
     ? Number(value.toFixed(2)).toString()
@@ -105,8 +126,9 @@ export default function ResearchTabs({
   audit,
 }: Props) {
   const [xAxis, setXAxis] = useState<MapAxis>("return_shift");
-  const [yAxis, setYAxis] = useState<MapAxis>("risk_aversion");
+  const [yAxis, setYAxis] = useState<MapAxis>("cost_bps");
 
+  const [expanded, setExpanded] = useState(false);
   const [mapData, setMapData] = useState<MapResponse | null>(null);
   const [mapBusy, setMapBusy] = useState(false);
   const [mapError, setMapError] = useState("");
@@ -122,40 +144,43 @@ export default function ResearchTabs({
   const [reportBusy, setReportBusy] = useState(false);
   const [reportError, setReportError] = useState("");
 
+  const { current: holdings, change } = universe.demo;
   const request = useMemo(
     () => ({
-      current: universe.demo.current,
-      change: universe.demo.change,
+      current: holdings,
+      change,
       assumptions,
     }),
-    [universe, assumptions]
+    [holdings, change, assumptions]
   );
 
-  async function runMap() {
-    setMapBusy(true);
-    setMapError("");
-
-    try {
-      const result = await postMap({
-        ...request,
-        x_axis: xAxis,
-        y_axis: yAxis,
-        x_values: universe.map_axes[xAxis]?.default,
-        y_values: universe.map_axes[yAxis]?.default,
-      });
-
-      setMapData(result);
-      setSelectedCell(null);
-    } catch (error) {
-      setMapError(
-        error instanceof Error
-          ? error.message
-          : "Could not calculate the assumption map."
-      );
-    } finally {
-      setMapBusy(false);
+  useEffect(() => {
+    if (tab !== "Assumption Map") return;
+    let current = true;
+    async function loadMap() {
+      setMapBusy(true);
+      setMapData(null);
+      setMapError("");
+      try {
+        const result = await postMap({
+          ...request, x_axis: xAxis, y_axis: yAxis,
+          x_values: universe.map_axes[xAxis]?.default,
+          y_values: universe.map_axes[yAxis]?.default,
+        });
+        if (!current) return;
+        setMapData(result);
+        const x = result.x.values.indexOf(result.base_point.x);
+        const y = result.y.values.indexOf(result.base_point.y);
+        setSelectedCell(x >= 0 && y >= 0 ? [x, y] : null);
+      } catch (error) {
+        if (current) setMapError(error instanceof Error ? error.message : "Could not load the assumption map.");
+      } finally {
+        if (current) setMapBusy(false);
+      }
     }
-  }
+    void loadMap();
+    return () => { current = false; };
+  }, [tab, request, universe, xAxis, yAxis]);
 
   async function runHistory() {
     setHistoryBusy(true);
@@ -222,13 +247,10 @@ export default function ResearchTabs({
   if (tab === "Assumption Map") {
     const xs = mapData?.x.values ?? [];
     const ys = mapData?.y.values ?? [];
-    const values = mapData?.net_benefit.flat() ?? [];
-
-    const maxAbs = Math.max(
-      ...values.map((value) => Math.abs(value)),
-      0.000001
-    );
-
+    const columns = axisIndices(xs, mapData?.base_point.x, expanded);
+    const rows = axisIndices(ys, mapData?.base_point.y, expanded).reverse();
+    const counts = { helps: 0, neutral: 0, hurts: 0 };
+    if (mapData) for (const y of rows) for (const x of columns) counts[mapData.outcome[y][x]]++;
     const selectedValue = selectedCell
       ? mapData?.net_benefit[selectedCell[1]]?.[selectedCell[0]]
       : undefined;
@@ -242,23 +264,19 @@ export default function ResearchTabs({
         <section className={card}>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className={label}>ROBUSTNESS SURFACE / 01</div>
+              <div className={label}>SCENARIO RESEARCH / ASSUMPTION SENSITIVITY</div>
               <h2 className="mt-2 text-xl font-semibold">
-                Assumption Map
+                One decision. A spectrum of outcomes.
               </h2>
               <p className={`mt-1 max-w-2xl ${muted}`}>
                 Explore how changing two assumptions affects the proposed
-                investment decision. Every cell is calculated by the backend.
+                investment decision. Select a cell to inspect its outcome.
               </p>
             </div>
 
-            <button
-              className={button}
-              onClick={runMap}
-              disabled={mapBusy}
-            >
-              {mapBusy ? "CALCULATING..." : "Generate assumption map →"}
-            </button>
+            <span className={label} role="status">
+              {mapBusy ? "Loading scenarios…" : USE_SAMPLES ? "Sample scenarios" : "Modelled scenarios"}
+            </span>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -266,12 +284,13 @@ export default function ResearchTabs({
               Horizontal axis
               <select
                 className="mt-2 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm text-white"
+                disabled={USE_SAMPLES}
                 value={xAxis}
                 onChange={(event) =>
                   setXAxis(event.target.value as MapAxis)
                 }
               >
-                {axes.map((axis) => (
+                {axes.filter(axis => axis.value !== yAxis).map((axis) => (
                   <option key={axis.value} value={axis.value}>
                     {axis.label}
                   </option>
@@ -283,12 +302,13 @@ export default function ResearchTabs({
               Vertical axis
               <select
                 className="mt-2 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm text-white"
+                disabled={USE_SAMPLES}
                 value={yAxis}
                 onChange={(event) =>
                   setYAxis(event.target.value as MapAxis)
                 }
               >
-                {axes.map((axis) => (
+                {axes.filter(axis => axis.value !== xAxis).map((axis) => (
                   <option key={axis.value} value={axis.value}>
                     {axis.label}
                   </option>
@@ -305,7 +325,7 @@ export default function ResearchTabs({
         </section>
 
         {mapData ? (
-          <div className="grid gap-5 xl:grid-cols-[1fr_280px]">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px]">
             <section className={card}>
               <div className="flex flex-wrap justify-between gap-2">
                 <div>
@@ -315,42 +335,46 @@ export default function ResearchTabs({
                   </h3>
                 </div>
                 <span className={muted}>
-                  Rows = vertical axis · Columns = horizontal axis
+                  {rows.length * columns.length} scenarios · {columns.length} × {rows.length}
                 </span>
+                {(xs.length > 7 || ys.length > 7) && <button className={button} onClick={() => {
+                  setExpanded(!expanded);
+                  setSelectedCell(null);
+                }}>{expanded ? "Compact grid" : "Full grid"}</button>}
               </div>
 
               <div className="mt-5 overflow-x-auto">
-                <div className="min-w-[540px]">
+                <div style={{ minWidth: 60 + columns.length * 70 }}>
                   <div
                     className="mb-2 grid gap-1"
                     style={{
-                      gridTemplateColumns: `72px repeat(${xs.length}, minmax(0,1fr))`,
+                      gridTemplateColumns: `60px repeat(${columns.length}, minmax(0,1fr))`,
                     }}
                   >
                     <span />
-                    {xs.map((value, index) => (
+                    {columns.map(index => (
                       <span
                         key={index}
                         className="text-center font-mono text-[10px] text-[var(--muted)]"
                       >
-                        {formatAxis(value)}
+                        {formatAxis(xs[index])}
                       </span>
                     ))}
                   </div>
 
-                  {ys.map((yValue, yIndex) => (
+                  {rows.map(yIndex => (
                     <div
                       key={yIndex}
                       className="mb-1 grid gap-1"
                       style={{
-                        gridTemplateColumns: `72px repeat(${xs.length}, minmax(0,1fr))`,
+                        gridTemplateColumns: `60px repeat(${columns.length}, minmax(0,1fr))`,
                       }}
                     >
                       <span className="flex items-center font-mono text-[10px] text-[var(--muted)]">
-                        {formatAxis(yValue)}
+                        {formatAxis(ys[yIndex])}
                       </span>
 
-                      {xs.map((xValue, xIndex) => {
+                      {columns.map(xIndex => {
                         const value =
                           mapData.net_benefit[yIndex][xIndex];
 
@@ -363,15 +387,15 @@ export default function ResearchTabs({
 
                         const background =
                           outcome === "helps"
-                            ? "rgba(72,190,151,.72)"
+                            ? "#204f76"
                             : outcome === "hurts"
-                            ? "rgba(220,112,91,.72)"
+                            ? "#784725"
                             : "rgba(145,158,173,.48)";
 
                         return (
                           <button
                             key={xIndex}
-                            title={`${formatAxis(xValue)}, ${formatAxis(yValue)} · ${pct(value)}`}
+                            title={`${formatAxis(xs[xIndex])}, ${formatAxis(ys[yIndex])} · ${pct(value)}`}
                             onClick={() =>
                               setSelectedCell([xIndex, yIndex])
                             }
@@ -380,14 +404,11 @@ export default function ResearchTabs({
                                 ? "border-white ring-2 ring-white/40"
                                 : "border-white/10"
                             }`}
-                            style={{
-                              background,
-                              opacity:
-                                0.35 +
-                                (0.65 * Math.abs(value)) / maxAbs,
-                            }}
+                            aria-pressed={active}
+                            style={{ background }}
                           >
-                           
+                            <span className="block">{signed(value)}</span>
+                            <span className="capitalize">{outcome}</span>
                           </button>
                         );
                       })}
@@ -408,17 +429,17 @@ export default function ResearchTabs({
 
               <Metric
                 title="Helps"
-                value={String(mapData.counts.helps)}
+                value={String(counts.helps)}
               />
 
               <Metric
                 title="Neutral"
-                value={String(mapData.counts.neutral)}
+                value={String(counts.neutral)}
               />
 
               <Metric
                 title="Hurts"
-                value={String(mapData.counts.hurts)}
+                value={String(counts.hurts)}
               />
 
               <div className="border-t border-[var(--border)] pt-4">
@@ -449,8 +470,7 @@ export default function ResearchTabs({
           </div>
         ) : (
           <Empty>
-            Generate the map to calculate the assumption grid. No scenario
-            results are fabricated before the backend request runs.
+            {mapError ? "The assumption grid is unavailable." : "Loading the assumption grid…"}
           </Empty>
         )}
       </div>
@@ -462,12 +482,13 @@ export default function ResearchTabs({
   // --------------------------------------------------
 
   if (tab === "Scenario Tests") {
+    const windowScale = Math.max(...audit.windows.map(row => Math.abs(row.net_benefit)), 0.000001);
     return (
-      <div className="space-y-5">
+      <div className="research-pair scenario-layout">
         <section className={card}>
           <div className={label}>ROBUSTNESS TESTS / 02</div>
           <h2 className="mt-2 text-xl font-semibold">
-            Where does the recommendation break?
+            Challenge the decision, one assumption at a time.
           </h2>
           <p className={`mt-1 ${muted}`}>
             Examine how the recommendation behaves across estimation
@@ -479,9 +500,20 @@ export default function ResearchTabs({
         <section className={card}>
           <div className={label}>ESTIMATION WINDOW SENSITIVITY</div>
           <h3 className="mt-1 font-semibold">
-            Does the result depend on the selected historical period?
+            Evaluation Windows
           </h3>
 
+          <div className="window-bars">
+            {audit.windows.map(row => <div className={row.is_base ? "window-base" : ""} key={row.id}>
+              <span>{row.label}{row.is_base && " · Base"}</span><b>{signed(row.net_benefit)} · {row.outcome}</b>
+              <div className="window-track"><i style={{
+                width: `${50 * Math.abs(row.net_benefit) / windowScale}%`,
+                [row.net_benefit < 0 ? "right" : "left"]: "50%",
+                background: row.net_benefit < 0 ? "#a86437" : "#4387b9",
+              }}/></div>
+            </div>)}
+          </div>
+          <details><summary>Window details</summary>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[600px] text-left text-xs">
               <thead className="text-[var(--muted)]">
@@ -534,12 +566,13 @@ export default function ResearchTabs({
               </tbody>
             </table>
           </div>
+          </details>
         </section>
 
         <section className={card}>
           <div className={label}>EXPECTED RETURN SENSITIVITY</div>
           <h3 className="mt-1 font-semibold">
-            How much would the expected return need to change?
+            Return Sensitivity
           </h3>
 
           <div className="mt-4 h-[280px]">
@@ -601,7 +634,7 @@ export default function ResearchTabs({
         <section className={card}>
           <div className={label}>TRANSACTION COST SENSITIVITY</div>
           <h3 className="mt-1 font-semibold">
-            How sensitive is the decision to trading costs?
+            Transaction Costs
           </h3>
 
           <div className="mt-4 overflow-x-auto">
@@ -657,7 +690,7 @@ export default function ResearchTabs({
         <section className={card}>
           <div className={label}>SMALLER ALLOCATION CHANGES</div>
           <h3 className="mt-1 font-semibold">
-            Would a smaller adjustment produce a better result?
+            Smaller Allocation Steps
           </h3>
 
           <div className="mt-4 overflow-x-auto">
@@ -740,15 +773,19 @@ export default function ResearchTabs({
     ];
 
     return (
-      <div className="space-y-5">
+      <div className="research-pair report-layout">
         <section className={card}>
           <div className={label}>DECISION RECORD / 03</div>
-          <h2 className="mt-2 text-xl font-semibold">Audit Report</h2>
+          <h2 className="mt-2 text-xl font-semibold">A clear record of the decision.</h2>
           <p className={`mt-2 ${muted}`}>
             A reproducible explanation of the recommendation, its evidence,
             and the assumptions it depends on.
           </p>
 
+          <div className="verdict-summary">
+            <div><div className={label}>Audit verdict</div><h3>{audit.verdict.headline}</h3></div>
+            <p>{audit.explanation.summary}</p>
+          </div>
           <div className="mt-5 flex flex-wrap gap-3">
             <button
               className={button}
@@ -777,7 +814,7 @@ export default function ResearchTabs({
         </section>
 
         <section className={card}>
-          <div className={label}>FINDINGS</div>
+          <h2>Audit Findings</h2>
 
           <div className="mt-4 space-y-4">
             {audit.explanation.findings.map((finding, index) => (
@@ -801,9 +838,10 @@ export default function ResearchTabs({
         </section>
 
         <section className={card}>
-          <div className={label}>REPRODUCIBILITY / TRACEABILITY</div>
+          <div className={label}>Provenance &amp; Method</div>
+          <h2>Reproducibility Information</h2>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
             {details.map(([key, value]) => (
               <div
                 key={key}
@@ -856,7 +894,7 @@ export default function ResearchTabs({
           <div className={label}>WALK-FORWARD VALIDATION / 04</div>
 
           <h2 className="mt-2 text-xl font-semibold">
-            Would the audit have helped historically?
+            Compare three ways to invest
           </h2>
 
           <p className={`mt-1 max-w-3xl ${muted}`}>
@@ -882,76 +920,13 @@ export default function ResearchTabs({
           )}
         </section>
 
-        {!history ? (
-          <Empty>
-            Historical curves and metrics appear here after you run the
-            validation.
-          </Empty>
-        ) : (
-          <>
-            <section className={card}>
-              <div className={label}>SIMULATION PERIOD</div>
-
-              <div className="mt-2 text-lg font-semibold">
-                {history.period.start} — {history.period.end}
-              </div>
-
-              <p className={muted}>
-                {history.rebalances} rebalances · Recommender:{" "}
-                {history.recommender}
-              </p>
-
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                {(
-                  ["do_nothing", "follow", "audited"] as const
-                ).map((key) => {
-                  const strategy = history.strategies[key];
-
-                  return (
-                    <div
-                      key={key}
-                      className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
-                    >
-                      <div className={label}>
-                        {key.replace("_", " ")}
-                      </div>
-
-                      <div className="mt-2 text-xl font-semibold">
-                        {pct(strategy.cagr)}
-                      </div>
-
-                      <div className={muted}>CAGR</div>
-
-                      <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                        <div>
-                          Volatility{" "}
-                          <b>{pct(strategy.volatility)}</b>
-                        </div>
-                        <div>
-                          Max drawdown{" "}
-                          <b>{pct(strategy.max_drawdown)}</b>
-                        </div>
-                        <div>
-                          Turnover{" "}
-                          <b>{strategy.total_turnover.toFixed(2)}</b>
-                        </div>
-                        <div>
-                          Trades <b>{strategy.trades}</b>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
             <section className={card}>
               <div className={label}>GROWTH OF $1</div>
               <h3 className="mt-1 font-semibold">
-                Historical strategy curves
+                Equity Curves
               </h3>
 
-              <div className="mt-4 h-[320px]">
+              {history ? <div className="mt-4 h-[320px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={curves}>
                     <CartesianGrid
@@ -987,7 +962,7 @@ export default function ResearchTabs({
                     <Line
                       dataKey="follow"
                       name="Follow"
-                      stroke="#d8a35d"
+                      stroke="#498bc1"
                       dot={false}
                     />
 
@@ -999,20 +974,29 @@ export default function ResearchTabs({
                     />
                   </LineChart>
                 </ResponsiveContainer>
-              </div>
+              </div> : <div className="curve-placeholder"><span>{historyBusy ? "Running historical validation…" : "No historical curves available"}</span></div>}
             </section>
 
-            <section className={card}>
-              <div className={label}>VALIDATION NOTES</div>
-
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-xs leading-5 text-[var(--muted)]">
-                {history.notes.map((note, index) => (
-                  <li key={index}>{note}</li>
-                ))}
-              </ul>
-            </section>
-          </>
-        )}
+        <div className="history-details">
+          <section className={card}>
+            <div className={label}>Historical results</div><h2>Metrics Comparison</h2>
+            <p className={muted}>{history ? `${history.period.start} – ${history.period.end} · ${history.rebalances} rebalances` : "Run validation to populate the table."}</p>
+            <div className="overflow-x-auto"><table className="history-metrics">
+              <thead><tr><th>Metric</th><th>Original</th><th>Audited</th><th>Buy &amp; hold</th></tr></thead>
+              <tbody>{historyMetrics.map(([key, name]) => <tr key={key}>
+                <th>{name}</th>{strategyKeys.map(strategy => {
+                  const value = history?.strategies[strategy][key];
+                  return <td key={strategy}>{value === undefined ? "—" : key === "trades" ? value : pct(value)}</td>;
+                })}
+              </tr>)}</tbody>
+            </table></div>
+          </section>
+          <section className={card}>
+            <div className={label}>Method &amp; limitations</div><h2>Recommender &amp; Validation Notes</h2>
+            <p className={muted}>Compare the original recommendation, the audited adjustment, and holding the starting portfolio over the same historical period.</p>
+            {history && <><p>{history.recommender}</p><ul>{history.notes.map((note, index) => <li key={index}>{note}</li>)}</ul></>}
+          </section>
+        </div>
       </div>
     );
   }

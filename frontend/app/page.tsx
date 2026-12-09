@@ -88,15 +88,17 @@ export default function Home() {
   return <main className="app-shell">
     <header className="topbar">
       <div className="topbar-inner">
-        <div className="brand"><Shield/><div><div className="brand-name">HedgeWise <span>AI</span></div><div className="brand-sub">INVESTMENT DECISION INTELLIGENCE</div></div></div>
+        <div className="brand"><Shield/><div><div className="brand-name">HedgeWise <span>AI</span></div></div></div>
         <nav className="tabs" aria-label="Main navigation">{tabs.map(item => <button key={item} className={tab === item ? "tab active" : "tab"} onClick={() => setTab(item)}>{item}</button>)}</nav>
-        <div className="status"><i className={health?.ok ? "status-dot" : "status-dot pending"}/>{USE_SAMPLES ? "DEMO" : health?.ok ? "API CONNECTED" : "API STATUS"}</div>
+        <div className="status"><i className={health?.ok ? "status-dot" : "status-dot pending"}/>RESEARCH CONSOLE · {USE_SAMPLES ? "DEMO" : health?.ok ? "API CONNECTED" : "API STATUS"}</div>
       </div>
     </header>
 
     <div className="content">
-      <div className="demo-line"><span className="demo-pill"><i/> {USE_SAMPLES ? "DEMO ENVIRONMENT" : "LIVE ENVIRONMENT"}</span><span className="disclaimer">ILLUSTRATIVE DATA · NOT INVESTMENT ADVICE</span></div>
-      <div className="page-heading"><div><Eyebrow>PORTFOLIO INTELLIGENCE / DECISION RESEARCH</Eyebrow><h1>{tab}</h1><p>{intro[tab]}</p></div></div>
+      <div className="page-heading">
+        <div><Eyebrow>PORTFOLIO INTELLIGENCE / DECISION RESEARCH</Eyebrow><h1>{tab}</h1><p>{intro[tab]}</p></div>
+        <span className="disclaimer">{USE_SAMPLES ? "ILLUSTRATIVE DATA" : "MODELLED ESTIMATES"} · NOT INVESTMENT ADVICE</span>
+      </div>
 
       {error && <div className="error-banner">{error}</div>}
 
